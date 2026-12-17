@@ -1,0 +1,2 @@
+# Copied into new worktrees only if also gitignored. Never put live keys here.
+.env.local
