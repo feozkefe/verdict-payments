@@ -1,12 +1,14 @@
 # syntax=docker/dockerfile:1
 
-FROM rust:1.97.0-slim-trixie AS build
+# Full (non-slim) image: it has g++/libstdc++ headers, needed to link the
+# static ONNX Runtime. Only the build stage pays for the size.
+FROM rust:1.97.0-trixie AS build
 WORKDIR /app
 # The image pins the toolchain; rust-toolchain.toml is for local and CI use.
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
-# Workspace member; only its sources are needed to resolve the workspace.
-COPY bench/runtime-probe ./bench/runtime-probe
+# ort downloads a static ONNX Runtime build at compile time (cdn.pyke.io);
+# the binary needs no separate libonnxruntime.so.
 RUN cargo build --release --locked -p verdict-api
 
 FROM debian:trixie-slim AS runtime
