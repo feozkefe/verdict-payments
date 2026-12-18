@@ -87,3 +87,13 @@ fn missing_model_is_an_error_not_a_panic() {
     let err = FraudModel::load(&repo_root().join("models"), "does-not-exist");
     assert!(err.is_err());
 }
+
+#[test]
+fn two_models_can_be_loaded_in_one_process() {
+    // Shadow mode runs a candidate model next to the live one. ONNX Runtime
+    // allows a single environment per process, so loads must share it.
+    let live = model();
+    let shadow = model();
+    let row = &fixture().rows[0];
+    assert_eq!(live.score(row).unwrap(), shadow.score(row).unwrap());
+}

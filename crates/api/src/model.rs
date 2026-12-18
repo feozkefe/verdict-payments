@@ -5,7 +5,7 @@
 //! APPROVE / REVIEW / DECLINE is the decision engine's job (`verdict-core`).
 
 use std::path::Path;
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 
 use ndarray::Array2;
 use ort::environment::Environment;
@@ -38,11 +38,27 @@ struct Metadata {
     features: Vec<String>,
 }
 
+/// ONNX Runtime allows one environment per process, and ort refuses to build
+/// a second one even after the first is dropped. Every model shares this one;
+/// it lives until the process exits.
+static ENVIRONMENT: OnceLock<Environment> = OnceLock::new();
+
+fn environment() -> Result<&'static Environment, ModelError> {
+    static INIT: Mutex<()> = Mutex::new(());
+    if let Some(env) = ENVIRONMENT.get() {
+        return Ok(env);
+    }
+    // Serialise the first build so two threads never both try to create one.
+    let _guard = INIT.lock().unwrap_or_else(|p| p.into_inner());
+    if let Some(env) = ENVIRONMENT.get() {
+        return Ok(env);
+    }
+    let env = ort::init().with_name("verdict").build()?;
+    Ok(ENVIRONMENT.get_or_init(|| env))
+}
+
 pub struct FraudModel {
-    // Field order matters: fields drop top to bottom, and the session must go
-    // before the environment it was created in.
     session: Mutex<Session>,
-    _env: Environment,
     meta: Metadata,
 }
 
@@ -58,10 +74,10 @@ impl FraudModel {
                 source,
             })?;
 
-        let env = ort::init().with_name("verdict").build()?;
+        let env = environment()?;
         // One intra-op thread: a single row through ~650 small trees takes
         // microseconds, and threads would only add hand-off cost (ADR-0001).
-        let session = Session::builder(&env)?
+        let session = Session::builder(env)?
             .with_optimization_level(GraphOptimizationLevel::Level3)
             .map_err(ort::Error::from)?
             .with_intra_threads(1)
@@ -69,7 +85,6 @@ impl FraudModel {
             .commit_from_file(dir.join(format!("{version}.onnx")))?;
         Ok(Self {
             session: Mutex::new(session),
-            _env: env,
             meta,
         })
     }
