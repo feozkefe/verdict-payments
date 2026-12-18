@@ -26,6 +26,20 @@ jobs:
       - name: test
         run: cargo test --workspace --locked
 
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: training/requirements.txt
+      - name: Install training dependencies
+        run: pip install -r training/requirements.txt
+      - name: pytest
+        run: python -m pytest -q training
+
   docker:
     runs-on: ubuntu-24.04
     steps:
