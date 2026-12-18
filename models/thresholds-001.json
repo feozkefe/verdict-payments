@@ -1,0 +1,13 @@
+{
+  "policy_version": "thresholds-001",
+  "model_version": "lgbm-001",
+  "review_at": 0.009261187281287938,
+  "decline_at": 0.9400000000000001,
+  "max_review_rate": 0.005,
+  "costs": {
+    "chargeback_fee_cents": 1500,
+    "review_cents": 300,
+    "false_decline_fixed_cents": 500,
+    "false_decline_margin_bp": 300
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "policy_version": "thresholds-001",
+  "model_version": "lgbm-001",
+  "review_at": 0.009261187281287938,
+  "decline_at": 0.9400000000000001,
+  "max_review_rate": 0.005,
+  "costs": {
+    "chargeback_fee_cents": 1500,
+    "review_cents": 300,
+    "false_decline_fixed_cents": 500,
+    "false_decline_margin_bp": 300
+  },
+  "validation": {
+    "rows": 225709,
+    "cost_cents": 446965,
+    "approve_all_cost_cents": 69046339,
+    "approve": {
+      "rows": 223969,
+      "rate": 0.9922909587123243,
+      "fraud_rows": 17,
+      "good_rows": 223952
+    },
+    "review": {
+      "rows": 658,
+      "rate": 0.0029152581421210497,
+      "fraud_rows": 167,
+      "good_rows": 491
+    },
+    "decline": {
+      "rows": 1082,
+      "rate": 0.0047937831455546745,
+      "fraud_rows": 1072,
+      "good_rows": 10
+    },
+    "fraud_amount_stopped_share": 0.9969847089452915,
+    "good_customers_declined_share": 4.455275714737606e-05
+  },
+  "test": {
+    "rows": 555719,
+    "cost_cents": 1931128,
+    "approve_all_cost_cents": 116549968,
+    "approve": {
+      "rows": 552515,
+      "rate": 0.9942344962112146,
+      "fraud_rows": 57,
+      "good_rows": 552458
+    },
+    "review": {
+      "rows": 1475,
+      "rate": 0.002654219128732327,
+      "fraud_rows": 375,
+      "good_rows": 1100
+    },
+    "decline": {
+      "rows": 1729,
+      "rate": 0.0031112846600530124,
+      "fraud_rows": 1713,
+      "good_rows": 16
+    },
+    "fraud_amount_stopped_share": 0.9878980575981103,
+    "good_customers_declined_share": 2.8903091546929587e-05
+  }
+}
