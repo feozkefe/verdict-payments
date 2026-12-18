@@ -67,6 +67,10 @@ fn wire_names_are_stable() {
         json(&ReasonCode::AmountAboveCustomerNorm),
         "\"AMOUNT_ABOVE_CUSTOMER_NORM\""
     );
+    // Digits get their own segment, as in the plan's example response.
+    assert_eq!(json(&ReasonCode::HighVelocity1h), "\"HIGH_VELOCITY_1H\"");
+    assert_eq!(json(&ReasonCode::HighVelocity24h), "\"HIGH_VELOCITY_24H\"");
+    assert_eq!(json(&ReasonCode::HighSpend24h), "\"HIGH_SPEND_24H\"");
 }
 
 mod erased {

@@ -27,6 +27,8 @@ pub enum ModelError {
     FeatureCount { expected: usize, got: usize },
     #[error("onnx runtime: {0}")]
     Runtime(#[from] ort::Error),
+    #[error("{0} does not list the features the service computes")]
+    FeatureMismatch(&'static str),
     #[error("model output has unexpected shape {0:?}")]
     OutputShape(Vec<usize>),
 }
@@ -100,15 +102,24 @@ impl FraudModel {
 
     /// Fraud probability for one transaction's feature vector.
     pub fn score(&self, features: &[f32]) -> Result<f32, ModelError> {
+        Ok(self.score_rows(features, 1)?[0])
+    }
+
+    /// Fraud probabilities for several feature vectors in one model call.
+    pub fn score_batch<const N: usize>(&self, rows: &[[f32; N]]) -> Result<Vec<f32>, ModelError> {
+        self.score_rows(rows.as_flattened(), rows.len())
+    }
+
+    fn score_rows(&self, flat: &[f32], n: usize) -> Result<Vec<f32>, ModelError> {
         let expected = self.meta.features.len();
-        if features.len() != expected {
+        if n == 0 || flat.len() != n * expected {
             return Err(ModelError::FeatureCount {
                 expected,
-                got: features.len(),
+                got: flat.len() / n.max(1),
             });
         }
         let input =
-            Array2::from_shape_vec((1, expected), features.to_vec()).expect("length checked above");
+            Array2::from_shape_vec((n, expected), flat.to_vec()).expect("length checked above");
         // A poisoned lock only means another request panicked mid-run; the
         // session itself holds no request state, so keep using it.
         let mut session = self.session.lock().unwrap_or_else(|p| p.into_inner());
@@ -116,9 +127,9 @@ impl FraudModel {
             self.meta.input_name.as_str() => TensorRef::from_array_view(&input)?
         ])?;
         let proba = outputs[PROBABILITIES].try_extract_array::<f32>()?;
-        if proba.shape() != [1, 2] {
+        if proba.shape() != [n, 2] {
             return Err(ModelError::OutputShape(proba.shape().to_vec()));
         }
-        Ok(proba[[0, 1]])
+        Ok((0..n).map(|i| proba[[i, 1]]).collect())
     }
 }

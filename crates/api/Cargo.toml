@@ -15,6 +15,9 @@ tracing-subscriber.workspace = true
 ort.workspace = true
 ndarray.workspace = true
 thiserror.workspace = true
+verdict-core = { path = "../core" }
+chrono.workspace = true
+uuid.workspace = true
 
 [dev-dependencies]
 tower.workspace = true

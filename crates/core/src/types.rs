@@ -28,8 +28,11 @@ pub enum ReasonCode {
     // Model explanation (one per feature group)
     AmountHigh,
     AmountAboveCustomerNorm,
+    #[serde(rename = "HIGH_SPEND_24H")]
     HighSpend24h,
+    #[serde(rename = "HIGH_VELOCITY_1H")]
     HighVelocity1h,
+    #[serde(rename = "HIGH_VELOCITY_24H")]
     HighVelocity24h,
     NightTime,
     RiskyCategory,
