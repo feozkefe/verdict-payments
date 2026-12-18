@@ -60,19 +60,67 @@ cargo run --release -p runtime-probe -- \
   /tmp/fixture/gbdt.onnx /tmp/fixture/reference.json
 ```
 
-## Not yet measured (blocked on network access in Phase 0)
+### Text decision model: d1-omni-600M (`bench/runtime-probe`, `d1-probe`)
 
-- `fastembed 8.0.0`: model files come from Hugging Face.
-- d1-omni-600M 4-bit ONNX: model files come from Hugging Face.
+Files from `onnx-community/d1-omni-600M-ONNX` (LFM Open License v1.0).
+Six fictional customer messages (EN/DE/TR, 57-84 tokens), one `noul`
+question, 5 rounds, first round is warm-up. Same ONNX Runtime 1.31.1.
 
-These two rows are filled in once `huggingface.co` is reachable. Until then
-the memory budget for the text decision service (0.7 GB in the plan) is an
-estimate, not a measurement.
+| Variant | Threads | Start-up | Peak RSS | p50 | p95 |
+|---|---|---|---|---|---|
+| `model_q4` (4-bit, 0.24 GB) | 1 | 1.7 s | 248 MB | 352 ms | 449 ms |
+| `model_q4` | 2 | 0.6 s | 250 MB | 212 ms | 273 ms |
+| `model_q4` | 4 | 0.5 s | 251 MB | 118 ms | 141 ms |
+| `model_quantized` (8-bit, 0.41 GB) | 1 | 0.3 s | 425 MB | 1,388 ms | 1,977 ms |
+| `model_quantized` | 2 | 0.3 s | 425 MB | 674 ms | 963 ms |
+| `model_quantized` | 4 | 0.4 s | 425 MB | 375 ms | 465 ms |
+
+Rust and Python onnxruntime give the same logits (max diff 2.2e-16).
+
+Accuracy caveat, from the ONNX repo's own parity table against the PyTorch
+model: max probability error 0.036 for 8-bit, **0.091 for 4-bit**. The plan
+picked 4-bit for memory; the cost is calibration. Phase 2 measures both on
+the 150-message set before choosing.
+
+Smoke-test observation, not a result: with my Python port of the model's
+`prompt.py`, the Turkish "Bu ödemeyi ben yapmadım" message scored P(true)
+of about 0 on both variants, while the EN and DE equivalents scored 0.68-0.99.
+Either the port differs from the official runtime or the model is weaker in
+Turkish. Phase 2 must check the port against the official runtime first.
+
+### Embeddings: fastembed 8.0.0 (`bench/runtime-probe`, `embed-probe`)
+
+Model: `Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q` (Apache-2.0,
+384 dims), loaded from local files with `UserDefinedEmbeddingModel`, mean
+pooling, max length 256. One ~80-word chunk per call.
+
+| Threads | Start-up | RSS after load | Peak RSS | p50 | p95 |
+|---|---|---|---|---|---|
+| 1 | 1.2 s | 593 MB | 866 MB | 76 ms | 90 ms |
+| 4 | 1.2 s | 594 MB | 867 MB | 24 ms | 29 ms |
+
+Sanity check, cosine similarity: "I did not make this payment" vs German
+0.94, vs Turkish 0.90, vs an unrelated sentence -0.11.
+
+**Conflict with the plan:** the plan runs embeddings inside the API process
+with a 0.3 GB memory budget. This model alone uses about 0.6 GB after load.
+Options for Phase 3, to decide there:
+
+1. Embed the corpus offline and store vectors in pgvector; at runtime only
+   embed the analyst's query. Still needs the model in some process.
+2. Put the embedder in the text decision service, which already wakes on
+   demand and has a larger budget.
+3. Try a smaller model (e.g. a multilingual-e5-small variant) and measure.
+4. Use full-text search only for queries and keep vectors precomputed for
+   the fixed demo cases.
 
 ## Consequences
 
 - API + ORT with a small tree model fits well under the 0.3 GB budget
   (about 45 MB measured together, before the real model and Postgres pool).
+- d1-omni 4-bit fits the text decision service budget (0.7 GB) with room;
+  8-bit also fits. CPU latency is 0.1-0.4 s at 4 threads, 0.35-1.4 s at 1.
+- The embedding model does not fit the API budget as planned (see above).
 - Single-row scoring cost is microseconds; end-to-end latency will be
   dominated by feature lookup and Postgres, not by the model.
 

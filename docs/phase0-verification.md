@@ -1,6 +1,6 @@
 # Phase 0: checks of the plan's external claims
 
-Checked 2026-12-17. "Not checked" means the source was unreachable from the
+Checked 2026-12-17 and 2026-12-18. "Not checked" means the source was unreachable from the
 Phase 0 environment, not that the claim is wrong.
 
 | Claim in plan | Result | Source / note |
@@ -15,7 +15,9 @@ Phase 0 environment, not that the claim is wrong.
 | arXiv 2506.11635 on Sparkov shortcut | Not checked | arxiv.org unreachable |
 | TabICLv2 exists | Confirmed (ICML 2026, checkpoint `tabicl-classifier-v2-20260212.ckpt`) | github.com/soda-inria/tabicl |
 | TabICL BSD-3 | Not confirmed: README says "permissive license", LICENSE text not read | |
-| d1-omni-600M ONNX: exists, 0.24 GB q4, LFM Open License | Not checked | huggingface.co, docs.liquid.ai unreachable |
+| d1-omni-600M ONNX: exists, 0.24 GB q4, LFM Open License | Confirmed: `onnx/model_q4.onnx_data` 244 MB; licence `lfm1.0`; text languages include en, de, tr | huggingface.co/onnx-community/d1-omni-600M-ONNX |
+| LFM licence: commercial use only under $10M annual revenue | Confirmed: "Threshold" = annual revenue of $10,000,000 or more; commercial use above it not licensed | LICENSE in the same repo |
+| d1-omni q4 is the right choice for the demo | **Open:** repo parity table shows max prob error 0.091 for q4 vs 0.036 for q8 | same README |
 | Jev price $0.042 / 1M input tokens | Not checked | docs.typesafe.ai unreachable |
 | Railway Hobby: $5/month incl. $5 usage | Confirmed | Railway docs (via Railway MCP search) |
 | Railway RAM $10/GB-month, CPU $20/vCPU-month | Confirmed | Railway docs |
