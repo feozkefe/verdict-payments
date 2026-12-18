@@ -18,6 +18,8 @@ thiserror.workspace = true
 verdict-core = { path = "../core" }
 chrono.workspace = true
 uuid.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
 
 [dev-dependencies]
 tower.workspace = true

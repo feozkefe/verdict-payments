@@ -22,6 +22,9 @@ tracing-subscriber = { version = "0.3.24", features = ["json", "env-filter"] }
 thiserror = "2.0.21"
 chrono = { version = "0.4.46", default-features = false, features = ["std", "serde"] }
 uuid = { version = "1.29.3", features = ["v7", "serde"] }
+sha2 = "0.11.3"
+# Runtime-checked queries only (no compile-time DATABASE_URL); `macros` is for #[sqlx::test].
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
 ndarray = "0.17"
 # Static ONNX Runtime 1.31 from the ort maintainers' CDN (cdn.pyke.io); no .so to ship.
 ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "download-binaries", "tls-rustls", "api-31"] }

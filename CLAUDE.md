@@ -11,8 +11,16 @@ Phase 1 (fraud model + Rust decision service). Do not start work from a later ph
 
 - `cargo fmt --all -- --check`
 - `cargo clippy --workspace --all-targets --locked -- -D warnings`
-- `cargo test --workspace --locked`
+- `cargo test --workspace --locked` (needs Postgres; see below)
 - `docker build -t verdict-api .`
+
+Tests that touch the decision log need a Postgres server and `DATABASE_URL`;
+each test gets its own fresh database:
+
+```bash
+docker run -d --name verdict-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:17
+export DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres
+```
 
 Run all three cargo checks yourself before saying a task is done. An agent saying "tests pass" is not enough.
 

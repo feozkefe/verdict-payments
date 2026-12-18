@@ -4,6 +4,7 @@ pub mod decisions;
 pub mod model;
 pub mod policy;
 pub mod scorer;
+pub mod store;
 
 use std::sync::Arc;
 
@@ -27,6 +28,7 @@ pub type Decider = fn(&DecisionInput, &ModelOutcome, &Policy) -> Decision;
 #[derive(Clone)]
 pub struct AppState {
     scorer: decisions::SharedScorer,
+    store: decisions::SharedStore,
     policy: Arc<Policy>,
     decider: Decider,
 }
@@ -37,9 +39,17 @@ impl AppState {
     pub fn new(scorer: Option<Scorer>, policy: Policy, decider: Decider) -> Self {
         Self {
             scorer: scorer.map(Arc::new),
+            store: None,
             policy: Arc::new(policy),
             decider,
         }
+    }
+
+    /// Log decisions to Postgres and enforce idempotency across requests.
+    /// Without a store, decisions are computed but not kept.
+    pub fn with_store(mut self, store: store::Store) -> Self {
+        self.store = Some(store);
+        self
     }
 }
 
