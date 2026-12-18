@@ -28,20 +28,37 @@ SEED = 7
 !pip install -q tabicl==2.2.1 lightgbm==4.6.0 pyarrow
 
 # %%
+import json
 import os
+
+def _have_kaggle_auth():
+    return bool(os.environ.get("KAGGLE_API_TOKEN")
+                or (os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY")))
+
 try:
     from google.colab import userdata
     for k in ("KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"):
         try:
             v = userdata.get(k)
             if v:
-                os.environ[k] = v
-        except Exception:
-            pass
+                os.environ[k] = v.strip()
+                print(f"{k}: found")
+        except Exception as e:  # SecretNotFoundError, NotebookAccessError, ...
+            print(f"{k}: not read ({type(e).__name__})")
 except ImportError:
     pass
-assert os.environ.get("KAGGLE_API_TOKEN") or (os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY")), \
-    "Add KAGGLE_API_TOKEN (or KAGGLE_USERNAME + KAGGLE_KEY) in Colab Secrets"
+
+if not _have_kaggle_auth():
+    print("\nNo Kaggle secret could be read. Fix the secret (name, 'Notebook access' on) and rerun,")
+    print("or upload kaggle.json now (Kaggle → Settings → API → Create New Token):")
+    from google.colab import files
+    up = files.upload()
+    if "kaggle.json" in up:
+        creds = json.loads(up["kaggle.json"])
+        os.environ["KAGGLE_USERNAME"], os.environ["KAGGLE_KEY"] = creds["username"], creds["key"]
+        print("kaggle.json loaded")
+
+assert _have_kaggle_auth(), "Still no Kaggle credentials; see the messages above"
 
 # %%
 {{FILE:training/download_data.py}}
