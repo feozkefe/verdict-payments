@@ -1,0 +1,38 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='300' viewBox='0 0 760 300' role='img' aria-label='p95 latency at a fixed request rate, 1 CPU' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='16' y='26' font-size='16' font-weight='600' fill='#191919'>p95 latency at a fixed request rate, 1 CPU</text>
+<text x='16' y='46' font-size='12' fill='#666666'>Milliseconds, measured by the client with latency correction. Lower is better.</text>
+<text x='638.4' y='26' font-size='12' fill='#191919'>Python (FastAPI)</text>
+<rect x='622.4' y='16' width='11' height='11' rx='2' fill='#f47230'/>
+<text x='535.8' y='26' font-size='12' fill='#191919'>Rust (axum)</text>
+<rect x='519.8' y='16' width='11' height='11' rx='2' fill='#257de0'/>
+<line x1='150.0' y1='58' x2='150.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='150.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='230.0' y1='58' x2='230.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='230.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>0.50</text>
+<line x1='310.0' y1='58' x2='310.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='310.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>1.00</text>
+<line x1='390.0' y1='58' x2='390.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='390.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>1.50</text>
+<line x1='470.0' y1='58' x2='470.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='470.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>2.00</text>
+<line x1='550.0' y1='58' x2='550.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='550.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>2.50</text>
+<text x='350.0' y='262' font-size='11' fill='#666666' text-anchor='middle'>p95 latency (ms)</text>
+<text x='138' y='87.0' font-size='12' fill='#191919' text-anchor='end'>100 req/s</text>
+<path d='M150,64 H276.24 Q280.24,64 280.24,68.0 V78.0 Q280.24,82 276.24,82 H150 Z' fill='#257de0'/>
+<text x='286.24' y='77' font-size='12' fill='#191919'>0.81 ms</text>
+<path d='M150,84 H477.36 Q481.36,84 481.36,88.0 V98.0 Q481.36,102 477.36,102 H150 Z' fill='#f47230'/>
+<text x='487.36' y='97' font-size='12' fill='#191919'>2.07 ms</text>
+<text x='138' y='147.0' font-size='12' fill='#191919' text-anchor='end'>400 req/s</text>
+<path d='M150,124 H245.36 Q249.36,124 249.36,128.0 V138.0 Q249.36,142 245.36,142 H150 Z' fill='#257de0'/>
+<text x='255.36' y='137' font-size='12' fill='#191919'>0.62 ms</text>
+<path d='M150,144 H461.2 Q465.2,144 465.2,148.0 V158.0 Q465.2,162 461.2,162 H150 Z' fill='#f47230'/>
+<text x='471.2' y='157' font-size='12' fill='#191919'>1.97 ms</text>
+<text x='138' y='207.0' font-size='12' fill='#191919' text-anchor='end'>1,600 req/s</text>
+<path d='M150,184 H338.8 Q342.8,184 342.8,188.0 V198.0 Q342.8,202 338.8,202 H150 Z' fill='#257de0'/>
+<text x='348.8' y='197' font-size='12' fill='#191919'>1.21 ms</text>
+<text x='158' y='217' font-size='12' fill='#191919'>Python overloaded: served 1,474/s, p95 1,421 ms</text>
+<line x1='150' y1='58' x2='150' y2='226' stroke='#666666' stroke-width='1'/>
+<text x='16' y='288' font-size='11' fill='#666666'>Intel(R) Xeon(R) Processor @ 2.30GHz, 4 logical CPUs, 15.7 GiB</text>
+</svg>

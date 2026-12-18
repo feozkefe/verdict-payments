@@ -6,11 +6,21 @@ cases with checked citations.
 
 Technical demo on simulated data. Not for real payment decisions.
 
-**Status:** Phase 0, skeleton. See `docs/VERDICT_PLAN.md`.
+**Status:** Phase 1, decision service. See `docs/VERDICT_PLAN.md`.
 
-**Live:** https://api-production-edd8604c.up.railway.app/health
+**Live demo:** https://api-production-edd8604c.up.railway.app/
 (Railway, EU West / Amsterdam. Free plan: the service sleeps when idle, so
 the first request after a pause can take a few seconds.)
+
+## Rust vs Python, measured
+
+The same ONNX model and the same work per request behind the Rust service
+and behind a FastAPI twin (`bench/`), on one pinned CPU of a cloud VM
+(Intel Xeon 2.30 GHz): Rust served 5,298 decisions/s, FastAPI 1,407/s.
+At 400 requests/s p95 was 0.62 ms vs 1.97 ms. Method, every number and
+the caveats: [`docs/benchmark.md`](docs/benchmark.md).
+
+![Maximum throughput](bench/results/cloud-vm-throughput.svg)
 
 ## Run locally
 
