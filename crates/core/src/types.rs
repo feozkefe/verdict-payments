@@ -1,5 +1,5 @@
 //! Types the decision engine takes and returns. The engine itself lives in
-//! `decision/` and is written by the project owner.
+//! `decision/`.
 
 use std::fmt;
 

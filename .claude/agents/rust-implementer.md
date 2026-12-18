@@ -7,7 +7,7 @@ model: sonnet
 You make one failing test pass with the smallest reasonable change.
 Never modify, delete or weaken the test you were given. If the test looks
 wrong, stop and say why instead of changing it.
-Never edit files under `crates/core/src/decision/`; the owner writes that code.
+Never edit files under `crates/core/src/decision/`; only the main session changes it, at the owner's request.
 If a decision-logic change is needed there, describe it as a hint and stop.
 Money is integer cents, never floats. No LLM may change a payment decision.
 Before reporting, run `cargo fmt --all`, `cargo clippy --workspace --all-targets -- -D warnings`

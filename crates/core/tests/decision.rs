@@ -1,7 +1,7 @@
 //! Specification for `verdict_core::decision::decide`.
 //!
-//! The function is written by the project owner in `src/decision/`. These
-//! tests are the contract; do not change them to make an implementation pass.
+//! The function lives in `src/decision/`. These tests are the contract; do
+//! not change them to make an implementation pass.
 //!
 //! Expected signature:
 //!   pub fn decide(input: &DecisionInput, model: &ModelOutcome, policy: &Policy) -> Decision
