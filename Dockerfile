@@ -5,6 +5,8 @@ WORKDIR /app
 # The image pins the toolchain; rust-toolchain.toml is for local and CI use.
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
+# Workspace member; only its sources are needed to resolve the workspace.
+COPY bench/runtime-probe ./bench/runtime-probe
 RUN cargo build --release --locked -p verdict-api
 
 FROM debian:trixie-slim AS runtime
