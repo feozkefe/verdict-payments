@@ -14,6 +14,14 @@ The model gives a fraud probability `p`. The decision engine applies:
 Hard rules run before the model and can override it; the thresholds only
 apply to what the rules let through.
 
+**Auto-approve limit: $1,500** (`max_auto_approve_cents`). Above it, a
+payment the model would approve goes to review instead. The largest fraud
+in the training data is $1,371.81, so above $1,500 the model has never seen
+fraud and its "looks fine" means little. In the test period 607 payments
+(0.11%) are above the limit, none fraud; with them, reviews rise from 0.27%
+to about 0.38% of payments, inside the 0.5% analyst capacity. The limit
+never softens a decline.
+
 ## Cost assumptions
 
 These are assumptions, not measurements. They are the knobs the demo will

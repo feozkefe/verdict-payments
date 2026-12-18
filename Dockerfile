@@ -15,6 +15,9 @@ RUN cargo build --release --locked -p verdict-api
 
 FROM debian:trixie-slim AS runtime
 COPY --from=build /app/target/release/verdict-api /usr/local/bin/verdict-api
+# Model, its metadata/typical values and the policy; read at start-up.
+WORKDIR /app
+COPY models ./models
 # Numeric UID: no user database entry needed, still not root.
 USER 10001:10001
 ENV PORT=8080

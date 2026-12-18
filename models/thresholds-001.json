@@ -4,6 +4,7 @@
   "review_at": 0.009261187281287938,
   "decline_at": 0.9400000000000001,
   "max_review_rate": 0.005,
+  "max_auto_approve_cents": 150000,
   "costs": {
     "chargeback_fee_cents": 1500,
     "review_cents": 300,

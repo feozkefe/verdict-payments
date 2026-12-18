@@ -25,3 +25,13 @@ fn unordered_thresholds_are_rejected() {
     );
     assert!(r.is_err());
 }
+
+#[test]
+fn the_shipped_policy_file_loads() {
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../models/thresholds-001.json");
+    let p = verdict_api::policy::load_policy(&path)
+        .expect("models/thresholds-001.json is a valid policy");
+    assert_eq!(p.version(), "thresholds-001");
+    assert!(p.review_at() < p.decline_at());
+}

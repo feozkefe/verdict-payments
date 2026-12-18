@@ -2,6 +2,7 @@
 //!
 //! `src/decision/` holds the payment decision; see its README for who may change it.
 
+pub mod decision;
 pub mod features;
 pub mod money;
 pub mod types;
