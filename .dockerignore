@@ -1,0 +1,10 @@
+target
+.git
+.claude
+training
+docs
+data
+# bench/ is excluded except the probe, which is a workspace member cargo must see.
+bench/*
+!bench/runtime-probe
+bench/runtime-probe/*.py

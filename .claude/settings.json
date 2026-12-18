@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(crates/core/src/decision/**)",
+      "Write(crates/core/src/decision/**)"
+    ]
+  }
+}

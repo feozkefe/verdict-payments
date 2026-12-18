@@ -1,0 +1,11 @@
+/target
+.env
+.env.*
+!.env.example
+.claude/worktrees/
+.claude/settings.local.json
+/data/
+*.onnx
+!bench/runtime-probe/fixtures/*.onnx
+__pycache__/
+.venv/
