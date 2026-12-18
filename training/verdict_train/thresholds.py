@@ -23,6 +23,11 @@ from verdict_train.features import FEATURES, time_split
 POLICY_VERSION = "thresholds-001"
 MODEL_VERSION = "lgbm-001"
 MAX_REVIEW_RATE = 0.005  # analysts look at at most 1 in 200 payments
+# Above this, the model is outside what it learned: the largest fraud in the
+# training data is $1,371.81, so it has never seen fraud at $1,500 or more.
+# Such payments go to a human instead of being approved automatically.
+# Test period: 607 payments (0.11%) above it, none of them fraud.
+MAX_AUTO_APPROVE_CENTS = 150_000
 
 
 @dataclass(frozen=True)
@@ -111,7 +116,8 @@ def main(raw_dir: Path, cache: Path, root: Path) -> None:
     t = choose_thresholds(va.is_fraud.to_numpy(), pv, va.amt_cents.to_numpy(), c)
     policy = {"policy_version": POLICY_VERSION, "model_version": MODEL_VERSION,
               "review_at": t["review_at"], "decline_at": t["decline_at"],
-              "max_review_rate": MAX_REVIEW_RATE, "costs": asdict(c)}
+              "max_review_rate": MAX_REVIEW_RATE, "max_auto_approve_cents": MAX_AUTO_APPROVE_CENTS,
+              "costs": asdict(c)}
     report = {**policy,
               "validation": summarize(va.is_fraud.to_numpy(), pv, va.amt_cents.to_numpy(), t, c),
               "test": summarize(te.is_fraud.to_numpy(), pt, te.amt_cents.to_numpy(), t, c)}

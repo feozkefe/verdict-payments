@@ -1,0 +1,4043 @@
+{
+ "model_version": "lgbm-001",
+ "policy_version": "thresholds-001",
+ "review_at": 0.009261187281287938,
+ "decline_at": 0.9400000000000001,
+ "scenarios": [
+  {
+   "id": "weekly-groceries",
+   "title": "Weekly groceries",
+   "story": "Saturday afternoon at the usual supermarket, a typical amount for this card.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 3.5762786865234375e-07,
+   "request": {
+    "transaction_id": "demo-weekly-groceries",
+    "amount_cents": 6840,
+    "category": "grocery_pos",
+    "occurred_at": "2020-07-11T15:20:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-13T21:44:53",
+      "amount_cents": 4141
+     },
+     {
+      "occurred_at": "2020-05-15T02:34:04",
+      "amount_cents": 4616
+     },
+     {
+      "occurred_at": "2020-05-16T09:49:57",
+      "amount_cents": 4996
+     },
+     {
+      "occurred_at": "2020-05-17T14:01:52",
+      "amount_cents": 4577
+     },
+     {
+      "occurred_at": "2020-05-18T20:00:29",
+      "amount_cents": 4297
+     },
+     {
+      "occurred_at": "2020-05-20T02:15:33",
+      "amount_cents": 4707
+     },
+     {
+      "occurred_at": "2020-05-21T08:41:30",
+      "amount_cents": 4800
+     },
+     {
+      "occurred_at": "2020-05-22T14:01:33",
+      "amount_cents": 6560
+     },
+     {
+      "occurred_at": "2020-05-23T20:38:22",
+      "amount_cents": 6652
+     },
+     {
+      "occurred_at": "2020-05-25T02:58:31",
+      "amount_cents": 4192
+     },
+     {
+      "occurred_at": "2020-05-26T07:45:16",
+      "amount_cents": 5287
+     },
+     {
+      "occurred_at": "2020-05-27T16:43:52",
+      "amount_cents": 5451
+     },
+     {
+      "occurred_at": "2020-05-28T20:06:47",
+      "amount_cents": 6775
+     },
+     {
+      "occurred_at": "2020-05-30T04:28:20",
+      "amount_cents": 5883
+     },
+     {
+      "occurred_at": "2020-05-31T07:59:27",
+      "amount_cents": 4900
+     },
+     {
+      "occurred_at": "2020-06-01T14:45:01",
+      "amount_cents": 6105
+     },
+     {
+      "occurred_at": "2020-06-02T22:14:13",
+      "amount_cents": 4145
+     },
+     {
+      "occurred_at": "2020-06-04T01:49:37",
+      "amount_cents": 5423
+     },
+     {
+      "occurred_at": "2020-06-05T07:54:44",
+      "amount_cents": 6494
+     },
+     {
+      "occurred_at": "2020-06-06T16:34:04",
+      "amount_cents": 4349
+     },
+     {
+      "occurred_at": "2020-06-07T22:34:00",
+      "amount_cents": 6332
+     },
+     {
+      "occurred_at": "2020-06-09T02:36:00",
+      "amount_cents": 6290
+     },
+     {
+      "occurred_at": "2020-06-10T10:44:29",
+      "amount_cents": 6379
+     },
+     {
+      "occurred_at": "2020-06-11T15:17:23",
+      "amount_cents": 6196
+     },
+     {
+      "occurred_at": "2020-06-12T19:58:25",
+      "amount_cents": 5526
+     },
+     {
+      "occurred_at": "2020-06-14T02:57:41",
+      "amount_cents": 4840
+     },
+     {
+      "occurred_at": "2020-06-15T08:46:04",
+      "amount_cents": 6470
+     },
+     {
+      "occurred_at": "2020-06-16T15:29:45",
+      "amount_cents": 4296
+     },
+     {
+      "occurred_at": "2020-06-17T23:10:29",
+      "amount_cents": 5579
+     },
+     {
+      "occurred_at": "2020-06-19T02:52:52",
+      "amount_cents": 6648
+     },
+     {
+      "occurred_at": "2020-06-20T08:50:21",
+      "amount_cents": 6261
+     },
+     {
+      "occurred_at": "2020-06-21T15:16:08",
+      "amount_cents": 4444
+     },
+     {
+      "occurred_at": "2020-06-22T22:41:26",
+      "amount_cents": 6792
+     },
+     {
+      "occurred_at": "2020-06-24T03:10:06",
+      "amount_cents": 4886
+     },
+     {
+      "occurred_at": "2020-06-25T07:29:12",
+      "amount_cents": 6118
+     },
+     {
+      "occurred_at": "2020-06-26T15:23:33",
+      "amount_cents": 6822
+     },
+     {
+      "occurred_at": "2020-06-27T20:19:54",
+      "amount_cents": 4896
+     },
+     {
+      "occurred_at": "2020-06-29T04:31:10",
+      "amount_cents": 4846
+     },
+     {
+      "occurred_at": "2020-06-30T10:47:49",
+      "amount_cents": 5234
+     },
+     {
+      "occurred_at": "2020-07-01T16:07:13",
+      "amount_cents": 5372
+     },
+     {
+      "occurred_at": "2020-07-02T22:00:51",
+      "amount_cents": 6293
+     },
+     {
+      "occurred_at": "2020-07-04T02:19:09",
+      "amount_cents": 5605
+     },
+     {
+      "occurred_at": "2020-07-05T09:08:05",
+      "amount_cents": 4201
+     },
+     {
+      "occurred_at": "2020-07-06T14:01:21",
+      "amount_cents": 5250
+     },
+     {
+      "occurred_at": "2020-07-07T22:05:09",
+      "amount_cents": 5289
+     },
+     {
+      "occurred_at": "2020-07-09T04:45:24",
+      "amount_cents": 6734
+     },
+     {
+      "occurred_at": "2020-07-10T09:17:09",
+      "amount_cents": 6739
+     }
+    ]
+   }
+  },
+  {
+   "id": "gas-morning",
+   "title": "Filling up before work",
+   "story": "Tuesday morning at a petrol station near home.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 4.76837158203125e-07,
+   "request": {
+    "transaction_id": "demo-gas-morning",
+    "amount_cents": 4210,
+    "category": "gas_transport",
+    "occurred_at": "2020-07-14T07:45:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-16T14:28:35",
+      "amount_cents": 3485
+     },
+     {
+      "occurred_at": "2020-05-17T17:49:20",
+      "amount_cents": 4378
+     },
+     {
+      "occurred_at": "2020-05-19T03:18:30",
+      "amount_cents": 3504
+     },
+     {
+      "occurred_at": "2020-05-20T09:42:38",
+      "amount_cents": 5237
+     },
+     {
+      "occurred_at": "2020-05-21T15:41:55",
+      "amount_cents": 4042
+     },
+     {
+      "occurred_at": "2020-05-22T18:02:28",
+      "amount_cents": 5140
+     },
+     {
+      "occurred_at": "2020-05-24T03:34:55",
+      "amount_cents": 4041
+     },
+     {
+      "occurred_at": "2020-05-25T06:59:38",
+      "amount_cents": 4624
+     },
+     {
+      "occurred_at": "2020-05-26T11:53:27",
+      "amount_cents": 3885
+     },
+     {
+      "occurred_at": "2020-05-27T19:16:51",
+      "amount_cents": 4515
+     },
+     {
+      "occurred_at": "2020-05-29T00:44:54",
+      "amount_cents": 4668
+     },
+     {
+      "occurred_at": "2020-05-30T07:44:02",
+      "amount_cents": 5484
+     },
+     {
+      "occurred_at": "2020-05-31T13:47:45",
+      "amount_cents": 4771
+     },
+     {
+      "occurred_at": "2020-06-01T21:21:08",
+      "amount_cents": 4389
+     },
+     {
+      "occurred_at": "2020-06-03T03:40:13",
+      "amount_cents": 5249
+     },
+     {
+      "occurred_at": "2020-06-04T07:20:05",
+      "amount_cents": 3628
+     },
+     {
+      "occurred_at": "2020-06-05T15:03:46",
+      "amount_cents": 3783
+     },
+     {
+      "occurred_at": "2020-06-06T20:07:16",
+      "amount_cents": 3816
+     },
+     {
+      "occurred_at": "2020-06-08T01:22:54",
+      "amount_cents": 5098
+     },
+     {
+      "occurred_at": "2020-06-09T08:12:34",
+      "amount_cents": 5566
+     },
+     {
+      "occurred_at": "2020-06-10T12:09:32",
+      "amount_cents": 5254
+     },
+     {
+      "occurred_at": "2020-06-11T18:56:31",
+      "amount_cents": 4402
+     },
+     {
+      "occurred_at": "2020-06-13T03:20:49",
+      "amount_cents": 3462
+     },
+     {
+      "occurred_at": "2020-06-14T07:39:31",
+      "amount_cents": 3862
+     },
+     {
+      "occurred_at": "2020-06-15T12:58:47",
+      "amount_cents": 4138
+     },
+     {
+      "occurred_at": "2020-06-16T18:25:57",
+      "amount_cents": 4496
+     },
+     {
+      "occurred_at": "2020-06-18T00:10:51",
+      "amount_cents": 4756
+     },
+     {
+      "occurred_at": "2020-06-19T06:18:05",
+      "amount_cents": 4361
+     },
+     {
+      "occurred_at": "2020-06-20T13:41:01",
+      "amount_cents": 4710
+     },
+     {
+      "occurred_at": "2020-06-21T19:10:20",
+      "amount_cents": 4290
+     },
+     {
+      "occurred_at": "2020-06-23T01:01:50",
+      "amount_cents": 5286
+     },
+     {
+      "occurred_at": "2020-06-24T08:56:32",
+      "amount_cents": 5365
+     },
+     {
+      "occurred_at": "2020-06-25T15:19:16",
+      "amount_cents": 3610
+     },
+     {
+      "occurred_at": "2020-06-26T19:51:58",
+      "amount_cents": 4936
+     },
+     {
+      "occurred_at": "2020-06-28T02:28:38",
+      "amount_cents": 5454
+     },
+     {
+      "occurred_at": "2020-06-29T06:11:06",
+      "amount_cents": 5120
+     },
+     {
+      "occurred_at": "2020-06-30T14:21:58",
+      "amount_cents": 4525
+     },
+     {
+      "occurred_at": "2020-07-01T20:11:00",
+      "amount_cents": 3796
+     },
+     {
+      "occurred_at": "2020-07-02T23:52:48",
+      "amount_cents": 4912
+     },
+     {
+      "occurred_at": "2020-07-04T08:03:31",
+      "amount_cents": 4800
+     },
+     {
+      "occurred_at": "2020-07-05T14:01:10",
+      "amount_cents": 4881
+     },
+     {
+      "occurred_at": "2020-07-06T19:30:03",
+      "amount_cents": 3713
+     },
+     {
+      "occurred_at": "2020-07-08T02:39:00",
+      "amount_cents": 4854
+     },
+     {
+      "occurred_at": "2020-07-09T08:59:54",
+      "amount_cents": 3499
+     },
+     {
+      "occurred_at": "2020-07-10T13:20:58",
+      "amount_cents": 5014
+     },
+     {
+      "occurred_at": "2020-07-11T18:29:35",
+      "amount_cents": 3582
+     },
+     {
+      "occurred_at": "2020-07-13T02:42:12",
+      "amount_cents": 4047
+     }
+    ]
+   }
+  },
+  {
+   "id": "dinner-out",
+   "title": "Dinner out",
+   "story": "Friday evening, a restaurant in town.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 1.7881393432617188e-06,
+   "request": {
+    "transaction_id": "demo-dinner-out",
+    "amount_cents": 5800,
+    "category": "food_dining",
+    "occurred_at": "2020-07-17T20:10:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-20T01:48:28",
+      "amount_cents": 5424
+     },
+     {
+      "occurred_at": "2020-05-21T07:26:49",
+      "amount_cents": 4671
+     },
+     {
+      "occurred_at": "2020-05-22T13:20:34",
+      "amount_cents": 3880
+     },
+     {
+      "occurred_at": "2020-05-23T21:18:42",
+      "amount_cents": 5112
+     },
+     {
+      "occurred_at": "2020-05-25T00:18:20",
+      "amount_cents": 5520
+     },
+     {
+      "occurred_at": "2020-05-26T08:11:43",
+      "amount_cents": 5874
+     },
+     {
+      "occurred_at": "2020-05-27T15:39:34",
+      "amount_cents": 4492
+     },
+     {
+      "occurred_at": "2020-05-28T21:18:40",
+      "amount_cents": 5897
+     },
+     {
+      "occurred_at": "2020-05-30T03:49:37",
+      "amount_cents": 4234
+     },
+     {
+      "occurred_at": "2020-05-31T09:57:01",
+      "amount_cents": 4673
+     },
+     {
+      "occurred_at": "2020-06-01T13:01:06",
+      "amount_cents": 5725
+     },
+     {
+      "occurred_at": "2020-06-02T19:44:20",
+      "amount_cents": 6176
+     },
+     {
+      "occurred_at": "2020-06-04T00:18:33",
+      "amount_cents": 5309
+     },
+     {
+      "occurred_at": "2020-06-05T06:45:47",
+      "amount_cents": 4172
+     },
+     {
+      "occurred_at": "2020-06-06T12:28:56",
+      "amount_cents": 4264
+     },
+     {
+      "occurred_at": "2020-06-07T19:09:27",
+      "amount_cents": 5167
+     },
+     {
+      "occurred_at": "2020-06-09T03:26:43",
+      "amount_cents": 5617
+     },
+     {
+      "occurred_at": "2020-06-10T07:42:54",
+      "amount_cents": 4242
+     },
+     {
+      "occurred_at": "2020-06-11T13:55:09",
+      "amount_cents": 4749
+     },
+     {
+      "occurred_at": "2020-06-12T18:40:55",
+      "amount_cents": 4438
+     },
+     {
+      "occurred_at": "2020-06-14T01:22:22",
+      "amount_cents": 4480
+     },
+     {
+      "occurred_at": "2020-06-15T08:14:52",
+      "amount_cents": 4116
+     },
+     {
+      "occurred_at": "2020-06-16T12:46:03",
+      "amount_cents": 4735
+     },
+     {
+      "occurred_at": "2020-06-17T18:39:09",
+      "amount_cents": 4006
+     },
+     {
+      "occurred_at": "2020-06-19T02:27:08",
+      "amount_cents": 5647
+     },
+     {
+      "occurred_at": "2020-06-20T07:26:07",
+      "amount_cents": 5800
+     },
+     {
+      "occurred_at": "2020-06-21T12:50:49",
+      "amount_cents": 5394
+     },
+     {
+      "occurred_at": "2020-06-22T19:16:40",
+      "amount_cents": 4297
+     },
+     {
+      "occurred_at": "2020-06-24T02:58:26",
+      "amount_cents": 5604
+     },
+     {
+      "occurred_at": "2020-06-25T09:20:16",
+      "amount_cents": 5325
+     },
+     {
+      "occurred_at": "2020-06-26T13:31:28",
+      "amount_cents": 6079
+     },
+     {
+      "occurred_at": "2020-06-27T20:40:10",
+      "amount_cents": 3977
+     },
+     {
+      "occurred_at": "2020-06-29T04:02:43",
+      "amount_cents": 5517
+     },
+     {
+      "occurred_at": "2020-06-30T08:16:53",
+      "amount_cents": 5683
+     },
+     {
+      "occurred_at": "2020-07-01T12:35:59",
+      "amount_cents": 5213
+     },
+     {
+      "occurred_at": "2020-07-02T20:58:23",
+      "amount_cents": 4535
+     },
+     {
+      "occurred_at": "2020-07-04T04:09:38",
+      "amount_cents": 6184
+     },
+     {
+      "occurred_at": "2020-07-05T07:22:54",
+      "amount_cents": 4482
+     },
+     {
+      "occurred_at": "2020-07-06T15:01:47",
+      "amount_cents": 5371
+     },
+     {
+      "occurred_at": "2020-07-07T19:12:55",
+      "amount_cents": 6141
+     },
+     {
+      "occurred_at": "2020-07-09T02:26:38",
+      "amount_cents": 5217
+     },
+     {
+      "occurred_at": "2020-07-10T08:36:06",
+      "amount_cents": 5042
+     },
+     {
+      "occurred_at": "2020-07-11T13:13:42",
+      "amount_cents": 4034
+     },
+     {
+      "occurred_at": "2020-07-12T20:15:01",
+      "amount_cents": 4149
+     },
+     {
+      "occurred_at": "2020-07-14T03:47:24",
+      "amount_cents": 4833
+     },
+     {
+      "occurred_at": "2020-07-15T06:57:41",
+      "amount_cents": 5205
+     },
+     {
+      "occurred_at": "2020-07-16T15:49:26",
+      "amount_cents": 4342
+     }
+    ]
+   }
+  },
+  {
+   "id": "pharmacy",
+   "title": "Pharmacy",
+   "story": "Midday purchase at a health store.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 2.6226043701171875e-05,
+   "request": {
+    "transaction_id": "demo-pharmacy",
+    "amount_cents": 2375,
+    "category": "health_fitness",
+    "occurred_at": "2020-07-15T12:30:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-17T18:34:33",
+      "amount_cents": 3225
+     },
+     {
+      "occurred_at": "2020-05-19T02:12:44",
+      "amount_cents": 3767
+     },
+     {
+      "occurred_at": "2020-05-20T08:14:47",
+      "amount_cents": 3450
+     },
+     {
+      "occurred_at": "2020-05-21T12:13:37",
+      "amount_cents": 4234
+     },
+     {
+      "occurred_at": "2020-05-22T19:09:29",
+      "amount_cents": 4268
+     },
+     {
+      "occurred_at": "2020-05-24T01:01:07",
+      "amount_cents": 3999
+     },
+     {
+      "occurred_at": "2020-05-25T08:08:50",
+      "amount_cents": 4290
+     },
+     {
+      "occurred_at": "2020-05-26T12:23:35",
+      "amount_cents": 4409
+     },
+     {
+      "occurred_at": "2020-05-27T20:12:51",
+      "amount_cents": 4400
+     },
+     {
+      "occurred_at": "2020-05-29T01:32:59",
+      "amount_cents": 4012
+     },
+     {
+      "occurred_at": "2020-05-30T05:20:56",
+      "amount_cents": 4244
+     },
+     {
+      "occurred_at": "2020-05-31T13:33:57",
+      "amount_cents": 3157
+     },
+     {
+      "occurred_at": "2020-06-01T16:59:39",
+      "amount_cents": 4835
+     },
+     {
+      "occurred_at": "2020-06-03T02:04:12",
+      "amount_cents": 3784
+     },
+     {
+      "occurred_at": "2020-06-04T07:16:14",
+      "amount_cents": 4614
+     },
+     {
+      "occurred_at": "2020-06-05T10:53:13",
+      "amount_cents": 3790
+     },
+     {
+      "occurred_at": "2020-06-06T18:30:04",
+      "amount_cents": 4912
+     },
+     {
+      "occurred_at": "2020-06-07T22:36:36",
+      "amount_cents": 3859
+     },
+     {
+      "occurred_at": "2020-06-09T06:59:43",
+      "amount_cents": 3696
+     },
+     {
+      "occurred_at": "2020-06-10T11:13:08",
+      "amount_cents": 3552
+     },
+     {
+      "occurred_at": "2020-06-11T16:50:23",
+      "amount_cents": 4074
+     },
+     {
+      "occurred_at": "2020-06-12T23:32:31",
+      "amount_cents": 3084
+     },
+     {
+      "occurred_at": "2020-06-14T04:57:47",
+      "amount_cents": 3765
+     },
+     {
+      "occurred_at": "2020-06-15T13:36:52",
+      "amount_cents": 4925
+     },
+     {
+      "occurred_at": "2020-06-16T19:03:09",
+      "amount_cents": 3341
+     },
+     {
+      "occurred_at": "2020-06-18T01:44:12",
+      "amount_cents": 3920
+     },
+     {
+      "occurred_at": "2020-06-19T05:43:47",
+      "amount_cents": 4541
+     },
+     {
+      "occurred_at": "2020-06-20T12:35:45",
+      "amount_cents": 3434
+     },
+     {
+      "occurred_at": "2020-06-21T18:31:59",
+      "amount_cents": 4352
+     },
+     {
+      "occurred_at": "2020-06-23T01:25:43",
+      "amount_cents": 4860
+     },
+     {
+      "occurred_at": "2020-06-24T04:44:36",
+      "amount_cents": 4164
+     },
+     {
+      "occurred_at": "2020-06-25T12:24:41",
+      "amount_cents": 4282
+     },
+     {
+      "occurred_at": "2020-06-26T19:06:00",
+      "amount_cents": 3448
+     },
+     {
+      "occurred_at": "2020-06-28T00:29:56",
+      "amount_cents": 4917
+     },
+     {
+      "occurred_at": "2020-06-29T06:30:30",
+      "amount_cents": 3987
+     },
+     {
+      "occurred_at": "2020-06-30T11:50:14",
+      "amount_cents": 3267
+     },
+     {
+      "occurred_at": "2020-07-01T17:40:49",
+      "amount_cents": 4886
+     },
+     {
+      "occurred_at": "2020-07-03T01:47:21",
+      "amount_cents": 4218
+     },
+     {
+      "occurred_at": "2020-07-04T04:37:27",
+      "amount_cents": 4858
+     },
+     {
+      "occurred_at": "2020-07-05T10:33:48",
+      "amount_cents": 3739
+     },
+     {
+      "occurred_at": "2020-07-06T18:46:40",
+      "amount_cents": 4578
+     },
+     {
+      "occurred_at": "2020-07-07T22:53:28",
+      "amount_cents": 3954
+     },
+     {
+      "occurred_at": "2020-07-09T05:00:48",
+      "amount_cents": 4088
+     },
+     {
+      "occurred_at": "2020-07-10T11:17:32",
+      "amount_cents": 3349
+     },
+     {
+      "occurred_at": "2020-07-11T18:04:14",
+      "amount_cents": 3753
+     },
+     {
+      "occurred_at": "2020-07-12T22:35:42",
+      "amount_cents": 3162
+     },
+     {
+      "occurred_at": "2020-07-14T04:43:39",
+      "amount_cents": 4023
+     }
+    ]
+   }
+  },
+  {
+   "id": "hardware-store",
+   "title": "Hardware store",
+   "story": "Home improvement on a Sunday, in line with past spending.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 8.344650268554688e-07,
+   "request": {
+    "transaction_id": "demo-hardware-store",
+    "amount_cents": 7490,
+    "category": "home",
+    "occurred_at": "2020-07-12T11:05:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-14T15:23:19",
+      "amount_cents": 5482
+     },
+     {
+      "occurred_at": "2020-05-15T22:33:27",
+      "amount_cents": 7305
+     },
+     {
+      "occurred_at": "2020-05-17T07:04:46",
+      "amount_cents": 5761
+     },
+     {
+      "occurred_at": "2020-05-18T11:48:51",
+      "amount_cents": 5706
+     },
+     {
+      "occurred_at": "2020-05-19T17:09:55",
+      "amount_cents": 7376
+     },
+     {
+      "occurred_at": "2020-05-20T23:28:42",
+      "amount_cents": 6160
+     },
+     {
+      "occurred_at": "2020-05-22T04:13:54",
+      "amount_cents": 7043
+     },
+     {
+      "occurred_at": "2020-05-23T09:50:52",
+      "amount_cents": 4959
+     },
+     {
+      "occurred_at": "2020-05-24T15:06:59",
+      "amount_cents": 6671
+     },
+     {
+      "occurred_at": "2020-05-25T22:37:59",
+      "amount_cents": 7323
+     },
+     {
+      "occurred_at": "2020-05-27T05:33:41",
+      "amount_cents": 6640
+     },
+     {
+      "occurred_at": "2020-05-28T11:31:17",
+      "amount_cents": 6894
+     },
+     {
+      "occurred_at": "2020-05-29T15:53:21",
+      "amount_cents": 5082
+     },
+     {
+      "occurred_at": "2020-05-30T22:32:30",
+      "amount_cents": 5630
+     },
+     {
+      "occurred_at": "2020-06-01T06:39:17",
+      "amount_cents": 6577
+     },
+     {
+      "occurred_at": "2020-06-02T12:11:44",
+      "amount_cents": 6423
+     },
+     {
+      "occurred_at": "2020-06-03T16:20:47",
+      "amount_cents": 5891
+     },
+     {
+      "occurred_at": "2020-06-04T22:07:03",
+      "amount_cents": 6523
+     },
+     {
+      "occurred_at": "2020-06-06T04:51:31",
+      "amount_cents": 5220
+     },
+     {
+      "occurred_at": "2020-06-07T11:29:08",
+      "amount_cents": 7309
+     },
+     {
+      "occurred_at": "2020-06-08T17:36:42",
+      "amount_cents": 7353
+     },
+     {
+      "occurred_at": "2020-06-10T00:44:24",
+      "amount_cents": 7035
+     },
+     {
+      "occurred_at": "2020-06-11T07:01:30",
+      "amount_cents": 7300
+     },
+     {
+      "occurred_at": "2020-06-12T11:03:28",
+      "amount_cents": 5209
+     },
+     {
+      "occurred_at": "2020-06-13T15:53:01",
+      "amount_cents": 6021
+     },
+     {
+      "occurred_at": "2020-06-15T00:08:28",
+      "amount_cents": 5459
+     },
+     {
+      "occurred_at": "2020-06-16T05:17:20",
+      "amount_cents": 6897
+     },
+     {
+      "occurred_at": "2020-06-17T12:29:13",
+      "amount_cents": 6596
+     },
+     {
+      "occurred_at": "2020-06-18T15:51:30",
+      "amount_cents": 5449
+     },
+     {
+      "occurred_at": "2020-06-20T00:16:13",
+      "amount_cents": 5475
+     },
+     {
+      "occurred_at": "2020-06-21T05:04:11",
+      "amount_cents": 5810
+     },
+     {
+      "occurred_at": "2020-06-22T10:15:12",
+      "amount_cents": 4504
+     },
+     {
+      "occurred_at": "2020-06-23T15:35:40",
+      "amount_cents": 4556
+     },
+     {
+      "occurred_at": "2020-06-25T00:10:26",
+      "amount_cents": 7186
+     },
+     {
+      "occurred_at": "2020-06-26T04:21:59",
+      "amount_cents": 7110
+     },
+     {
+      "occurred_at": "2020-06-27T09:33:53",
+      "amount_cents": 4693
+     },
+     {
+      "occurred_at": "2020-06-28T16:51:39",
+      "amount_cents": 5314
+     },
+     {
+      "occurred_at": "2020-06-29T22:22:35",
+      "amount_cents": 4682
+     },
+     {
+      "occurred_at": "2020-07-01T05:30:49",
+      "amount_cents": 5979
+     },
+     {
+      "occurred_at": "2020-07-02T09:29:33",
+      "amount_cents": 7033
+     },
+     {
+      "occurred_at": "2020-07-03T17:20:36",
+      "amount_cents": 7423
+     },
+     {
+      "occurred_at": "2020-07-04T22:28:25",
+      "amount_cents": 5204
+     },
+     {
+      "occurred_at": "2020-07-06T06:53:17",
+      "amount_cents": 7498
+     },
+     {
+      "occurred_at": "2020-07-07T11:26:57",
+      "amount_cents": 4636
+     },
+     {
+      "occurred_at": "2020-07-08T18:52:03",
+      "amount_cents": 5650
+     },
+     {
+      "occurred_at": "2020-07-09T23:01:19",
+      "amount_cents": 5357
+     },
+     {
+      "occurred_at": "2020-07-11T03:51:47",
+      "amount_cents": 6924
+     }
+    ]
+   }
+  },
+  {
+   "id": "toy-shop",
+   "title": "Toy shop",
+   "story": "A birthday present on a weekend afternoon.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 1.0728836059570312e-06,
+   "request": {
+    "transaction_id": "demo-toy-shop",
+    "amount_cents": 3699,
+    "category": "kids_pets",
+    "occurred_at": "2020-07-18T16:40:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-20T20:43:07",
+      "amount_cents": 3967
+     },
+     {
+      "occurred_at": "2020-05-22T06:02:48",
+      "amount_cents": 5528
+     },
+     {
+      "occurred_at": "2020-05-23T10:45:46",
+      "amount_cents": 4569
+     },
+     {
+      "occurred_at": "2020-05-24T15:10:39",
+      "amount_cents": 4481
+     },
+     {
+      "occurred_at": "2020-05-25T21:46:09",
+      "amount_cents": 5193
+     },
+     {
+      "occurred_at": "2020-05-27T03:19:36",
+      "amount_cents": 3508
+     },
+     {
+      "occurred_at": "2020-05-28T09:21:23",
+      "amount_cents": 5611
+     },
+     {
+      "occurred_at": "2020-05-29T17:24:43",
+      "amount_cents": 5133
+     },
+     {
+      "occurred_at": "2020-05-30T23:52:20",
+      "amount_cents": 4664
+     },
+     {
+      "occurred_at": "2020-06-01T05:04:35",
+      "amount_cents": 4559
+     },
+     {
+      "occurred_at": "2020-06-02T09:11:28",
+      "amount_cents": 4794
+     },
+     {
+      "occurred_at": "2020-06-03T15:35:48",
+      "amount_cents": 4576
+     },
+     {
+      "occurred_at": "2020-06-04T20:42:59",
+      "amount_cents": 5421
+     },
+     {
+      "occurred_at": "2020-06-06T05:49:24",
+      "amount_cents": 4387
+     },
+     {
+      "occurred_at": "2020-06-07T10:03:02",
+      "amount_cents": 4707
+     },
+     {
+      "occurred_at": "2020-06-08T15:11:30",
+      "amount_cents": 4795
+     },
+     {
+      "occurred_at": "2020-06-09T22:59:35",
+      "amount_cents": 4596
+     },
+     {
+      "occurred_at": "2020-06-11T05:34:10",
+      "amount_cents": 4391
+     },
+     {
+      "occurred_at": "2020-06-12T09:18:04",
+      "amount_cents": 3582
+     },
+     {
+      "occurred_at": "2020-06-13T18:03:50",
+      "amount_cents": 3942
+     },
+     {
+      "occurred_at": "2020-06-14T21:28:03",
+      "amount_cents": 5566
+     },
+     {
+      "occurred_at": "2020-06-16T06:38:43",
+      "amount_cents": 4933
+     },
+     {
+      "occurred_at": "2020-06-17T09:33:57",
+      "amount_cents": 4358
+     },
+     {
+      "occurred_at": "2020-06-18T18:25:39",
+      "amount_cents": 3912
+     },
+     {
+      "occurred_at": "2020-06-19T21:21:20",
+      "amount_cents": 5388
+     },
+     {
+      "occurred_at": "2020-06-21T06:24:16",
+      "amount_cents": 5325
+     },
+     {
+      "occurred_at": "2020-06-22T11:25:06",
+      "amount_cents": 5358
+     },
+     {
+      "occurred_at": "2020-06-23T15:05:15",
+      "amount_cents": 4189
+     },
+     {
+      "occurred_at": "2020-06-24T20:47:04",
+      "amount_cents": 3996
+     },
+     {
+      "occurred_at": "2020-06-26T04:51:00",
+      "amount_cents": 4588
+     },
+     {
+      "occurred_at": "2020-06-27T10:59:40",
+      "amount_cents": 5371
+     },
+     {
+      "occurred_at": "2020-06-28T16:19:09",
+      "amount_cents": 4093
+     },
+     {
+      "occurred_at": "2020-06-30T00:06:28",
+      "amount_cents": 4364
+     },
+     {
+      "occurred_at": "2020-07-01T06:14:20",
+      "amount_cents": 5324
+     },
+     {
+      "occurred_at": "2020-07-02T09:37:43",
+      "amount_cents": 4590
+     },
+     {
+      "occurred_at": "2020-07-03T17:55:16",
+      "amount_cents": 4494
+     },
+     {
+      "occurred_at": "2020-07-04T22:09:24",
+      "amount_cents": 3650
+     },
+     {
+      "occurred_at": "2020-07-06T03:16:01",
+      "amount_cents": 4348
+     },
+     {
+      "occurred_at": "2020-07-07T12:28:27",
+      "amount_cents": 3842
+     },
+     {
+      "occurred_at": "2020-07-08T15:21:31",
+      "amount_cents": 5142
+     },
+     {
+      "occurred_at": "2020-07-10T00:37:51",
+      "amount_cents": 5577
+     },
+     {
+      "occurred_at": "2020-07-11T06:27:35",
+      "amount_cents": 5288
+     },
+     {
+      "occurred_at": "2020-07-12T09:56:49",
+      "amount_cents": 3652
+     },
+     {
+      "occurred_at": "2020-07-13T15:58:09",
+      "amount_cents": 4117
+     },
+     {
+      "occurred_at": "2020-07-14T20:43:00",
+      "amount_cents": 4799
+     },
+     {
+      "occurred_at": "2020-07-16T05:11:25",
+      "amount_cents": 4218
+     },
+     {
+      "occurred_at": "2020-07-17T10:30:50",
+      "amount_cents": 4147
+     }
+    ]
+   }
+  },
+  {
+   "id": "haircut",
+   "title": "Haircut",
+   "story": "Personal care, lunchtime, nearby.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 1.430511474609375e-06,
+   "request": {
+    "transaction_id": "demo-haircut",
+    "amount_cents": 3200,
+    "category": "personal_care",
+    "occurred_at": "2020-07-16T13:15:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-18T19:22:44",
+      "amount_cents": 4095
+     },
+     {
+      "occurred_at": "2020-05-20T03:05:51",
+      "amount_cents": 4752
+     },
+     {
+      "occurred_at": "2020-05-21T07:36:22",
+      "amount_cents": 3479
+     },
+     {
+      "occurred_at": "2020-05-22T12:58:16",
+      "amount_cents": 3753
+     },
+     {
+      "occurred_at": "2020-05-23T17:42:49",
+      "amount_cents": 4283
+     },
+     {
+      "occurred_at": "2020-05-25T01:02:26",
+      "amount_cents": 3361
+     },
+     {
+      "occurred_at": "2020-05-26T08:28:48",
+      "amount_cents": 4856
+     },
+     {
+      "occurred_at": "2020-05-27T12:58:16",
+      "amount_cents": 3291
+     },
+     {
+      "occurred_at": "2020-05-28T17:28:12",
+      "amount_cents": 4808
+     },
+     {
+      "occurred_at": "2020-05-30T02:43:24",
+      "amount_cents": 4690
+     },
+     {
+      "occurred_at": "2020-05-31T05:45:13",
+      "amount_cents": 4324
+     },
+     {
+      "occurred_at": "2020-06-01T12:33:46",
+      "amount_cents": 3601
+     },
+     {
+      "occurred_at": "2020-06-02T17:22:43",
+      "amount_cents": 3430
+     },
+     {
+      "occurred_at": "2020-06-04T01:38:24",
+      "amount_cents": 3193
+     },
+     {
+      "occurred_at": "2020-06-05T07:29:19",
+      "amount_cents": 3479
+     },
+     {
+      "occurred_at": "2020-06-06T12:32:39",
+      "amount_cents": 3302
+     },
+     {
+      "occurred_at": "2020-06-07T18:49:47",
+      "amount_cents": 4276
+     },
+     {
+      "occurred_at": "2020-06-08T23:20:06",
+      "amount_cents": 4180
+     },
+     {
+      "occurred_at": "2020-06-10T05:59:04",
+      "amount_cents": 3759
+     },
+     {
+      "occurred_at": "2020-06-11T13:57:28",
+      "amount_cents": 3300
+     },
+     {
+      "occurred_at": "2020-06-12T21:00:46",
+      "amount_cents": 3775
+     },
+     {
+      "occurred_at": "2020-06-14T01:48:17",
+      "amount_cents": 4196
+     },
+     {
+      "occurred_at": "2020-06-15T07:13:08",
+      "amount_cents": 4743
+     },
+     {
+      "occurred_at": "2020-06-16T14:53:02",
+      "amount_cents": 4082
+     },
+     {
+      "occurred_at": "2020-06-17T18:41:28",
+      "amount_cents": 4484
+     },
+     {
+      "occurred_at": "2020-06-19T01:12:39",
+      "amount_cents": 4694
+     },
+     {
+      "occurred_at": "2020-06-20T08:10:46",
+      "amount_cents": 4761
+     },
+     {
+      "occurred_at": "2020-06-21T11:55:47",
+      "amount_cents": 3309
+     },
+     {
+      "occurred_at": "2020-06-22T19:46:18",
+      "amount_cents": 3007
+     },
+     {
+      "occurred_at": "2020-06-24T00:28:54",
+      "amount_cents": 3401
+     },
+     {
+      "occurred_at": "2020-06-25T09:12:10",
+      "amount_cents": 3385
+     },
+     {
+      "occurred_at": "2020-06-26T13:15:45",
+      "amount_cents": 3495
+     },
+     {
+      "occurred_at": "2020-06-27T18:43:59",
+      "amount_cents": 4028
+     },
+     {
+      "occurred_at": "2020-06-29T01:23:06",
+      "amount_cents": 4834
+     },
+     {
+      "occurred_at": "2020-06-30T09:06:26",
+      "amount_cents": 4030
+     },
+     {
+      "occurred_at": "2020-07-01T12:47:59",
+      "amount_cents": 3088
+     },
+     {
+      "occurred_at": "2020-07-02T20:23:19",
+      "amount_cents": 3320
+     },
+     {
+      "occurred_at": "2020-07-04T00:45:40",
+      "amount_cents": 4978
+     },
+     {
+      "occurred_at": "2020-07-05T05:16:04",
+      "amount_cents": 4585
+     },
+     {
+      "occurred_at": "2020-07-06T13:13:54",
+      "amount_cents": 4107
+     },
+     {
+      "occurred_at": "2020-07-07T20:13:49",
+      "amount_cents": 3890
+     },
+     {
+      "occurred_at": "2020-07-09T02:02:16",
+      "amount_cents": 3557
+     },
+     {
+      "occurred_at": "2020-07-10T06:03:42",
+      "amount_cents": 3936
+     },
+     {
+      "occurred_at": "2020-07-11T15:13:44",
+      "amount_cents": 4642
+     },
+     {
+      "occurred_at": "2020-07-12T20:02:57",
+      "amount_cents": 4747
+     },
+     {
+      "occurred_at": "2020-07-14T00:08:50",
+      "amount_cents": 3450
+     },
+     {
+      "occurred_at": "2020-07-15T06:44:58",
+      "amount_cents": 4794
+     }
+    ]
+   }
+  },
+  {
+   "id": "cinema",
+   "title": "Cinema tickets",
+   "story": "Two tickets on a Saturday evening.",
+   "expect": "APPROVE",
+   "rule": null,
+   "python_score": 7.152557373046875e-07,
+   "request": {
+    "transaction_id": "demo-cinema",
+    "amount_cents": 2450,
+    "category": "entertainment",
+    "occurred_at": "2020-07-18T19:00:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-21T01:13:59",
+      "amount_cents": 4264
+     },
+     {
+      "occurred_at": "2020-05-22T05:26:18",
+      "amount_cents": 3405
+     },
+     {
+      "occurred_at": "2020-05-23T14:22:09",
+      "amount_cents": 3868
+     },
+     {
+      "occurred_at": "2020-05-24T19:58:24",
+      "amount_cents": 3899
+     },
+     {
+      "occurred_at": "2020-05-25T23:06:07",
+      "amount_cents": 4229
+     },
+     {
+      "occurred_at": "2020-05-27T07:46:27",
+      "amount_cents": 4564
+     },
+     {
+      "occurred_at": "2020-05-28T12:02:30",
+      "amount_cents": 3622
+     },
+     {
+      "occurred_at": "2020-05-29T19:05:19",
+      "amount_cents": 4935
+     },
+     {
+      "occurred_at": "2020-05-31T01:38:14",
+      "amount_cents": 3340
+     },
+     {
+      "occurred_at": "2020-06-01T08:23:47",
+      "amount_cents": 3368
+     },
+     {
+      "occurred_at": "2020-06-02T12:52:27",
+      "amount_cents": 3432
+     },
+     {
+      "occurred_at": "2020-06-03T18:35:43",
+      "amount_cents": 4317
+     },
+     {
+      "occurred_at": "2020-06-05T01:52:22",
+      "amount_cents": 4783
+     },
+     {
+      "occurred_at": "2020-06-06T06:08:14",
+      "amount_cents": 3638
+     },
+     {
+      "occurred_at": "2020-06-07T13:02:41",
+      "amount_cents": 3140
+     },
+     {
+      "occurred_at": "2020-06-08T19:30:38",
+      "amount_cents": 3808
+     },
+     {
+      "occurred_at": "2020-06-10T01:58:23",
+      "amount_cents": 3130
+     },
+     {
+      "occurred_at": "2020-06-11T07:09:49",
+      "amount_cents": 3270
+     },
+     {
+      "occurred_at": "2020-06-12T14:38:21",
+      "amount_cents": 4222
+     },
+     {
+      "occurred_at": "2020-06-13T20:01:57",
+      "amount_cents": 4261
+     },
+     {
+      "occurred_at": "2020-06-15T00:44:23",
+      "amount_cents": 4408
+     },
+     {
+      "occurred_at": "2020-06-16T07:12:12",
+      "amount_cents": 4020
+     },
+     {
+      "occurred_at": "2020-06-17T13:12:01",
+      "amount_cents": 3552
+     },
+     {
+      "occurred_at": "2020-06-18T18:00:39",
+      "amount_cents": 3622
+     },
+     {
+      "occurred_at": "2020-06-20T01:29:59",
+      "amount_cents": 4005
+     },
+     {
+      "occurred_at": "2020-06-21T05:02:41",
+      "amount_cents": 3238
+     },
+     {
+      "occurred_at": "2020-06-22T11:10:32",
+      "amount_cents": 4440
+     },
+     {
+      "occurred_at": "2020-06-23T17:31:54",
+      "amount_cents": 3104
+     },
+     {
+      "occurred_at": "2020-06-25T01:09:33",
+      "amount_cents": 4438
+     },
+     {
+      "occurred_at": "2020-06-26T08:36:56",
+      "amount_cents": 3732
+     },
+     {
+      "occurred_at": "2020-06-27T14:27:50",
+      "amount_cents": 3659
+     },
+     {
+      "occurred_at": "2020-06-28T18:34:14",
+      "amount_cents": 3446
+     },
+     {
+      "occurred_at": "2020-06-30T00:31:59",
+      "amount_cents": 3905
+     },
+     {
+      "occurred_at": "2020-07-01T07:25:16",
+      "amount_cents": 3787
+     },
+     {
+      "occurred_at": "2020-07-02T14:55:58",
+      "amount_cents": 3363
+     },
+     {
+      "occurred_at": "2020-07-03T19:30:52",
+      "amount_cents": 3569
+     },
+     {
+      "occurred_at": "2020-07-04T23:21:16",
+      "amount_cents": 3300
+     },
+     {
+      "occurred_at": "2020-07-06T06:34:58",
+      "amount_cents": 4294
+     },
+     {
+      "occurred_at": "2020-07-07T13:58:34",
+      "amount_cents": 4182
+     },
+     {
+      "occurred_at": "2020-07-08T17:44:40",
+      "amount_cents": 3846
+     },
+     {
+      "occurred_at": "2020-07-10T02:15:39",
+      "amount_cents": 3388
+     },
+     {
+      "occurred_at": "2020-07-11T08:02:04",
+      "amount_cents": 3514
+     },
+     {
+      "occurred_at": "2020-07-12T14:34:19",
+      "amount_cents": 3958
+     },
+     {
+      "occurred_at": "2020-07-13T19:14:54",
+      "amount_cents": 3745
+     },
+     {
+      "occurred_at": "2020-07-14T23:31:13",
+      "amount_cents": 3782
+     },
+     {
+      "occurred_at": "2020-07-16T07:43:30",
+      "amount_cents": 4577
+     },
+     {
+      "occurred_at": "2020-07-17T13:41:31",
+      "amount_cents": 4975
+     }
+    ]
+   }
+  },
+  {
+   "id": "late-night-online",
+   "title": "Late-night online order",
+   "story": "11 pm, an online order about twenty times this card's usual amount.",
+   "expect": "REVIEW",
+   "rule": null,
+   "python_score": 0.15821760892868042,
+   "request": {
+    "transaction_id": "demo-late-night-online",
+    "amount_cents": 82000,
+    "category": "shopping_net",
+    "occurred_at": "2020-07-22T23:20:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-25T04:24:05",
+      "amount_cents": 5277
+     },
+     {
+      "occurred_at": "2020-05-26T09:44:47",
+      "amount_cents": 4120
+     },
+     {
+      "occurred_at": "2020-05-27T19:10:31",
+      "amount_cents": 5135
+     },
+     {
+      "occurred_at": "2020-05-28T22:20:22",
+      "amount_cents": 4934
+     },
+     {
+      "occurred_at": "2020-05-30T04:42:54",
+      "amount_cents": 4466
+     },
+     {
+      "occurred_at": "2020-05-31T10:39:44",
+      "amount_cents": 4290
+     },
+     {
+      "occurred_at": "2020-06-01T17:03:27",
+      "amount_cents": 4145
+     },
+     {
+      "occurred_at": "2020-06-02T23:17:31",
+      "amount_cents": 4627
+     },
+     {
+      "occurred_at": "2020-06-04T04:09:12",
+      "amount_cents": 4777
+     },
+     {
+      "occurred_at": "2020-06-05T10:54:37",
+      "amount_cents": 4662
+     },
+     {
+      "occurred_at": "2020-06-06T16:55:23",
+      "amount_cents": 5155
+     },
+     {
+      "occurred_at": "2020-06-08T00:49:48",
+      "amount_cents": 5410
+     },
+     {
+      "occurred_at": "2020-06-09T05:49:28",
+      "amount_cents": 3498
+     },
+     {
+      "occurred_at": "2020-06-10T10:27:03",
+      "amount_cents": 3408
+     },
+     {
+      "occurred_at": "2020-06-11T16:47:23",
+      "amount_cents": 4102
+     },
+     {
+      "occurred_at": "2020-06-12T22:51:59",
+      "amount_cents": 4708
+     },
+     {
+      "occurred_at": "2020-06-14T04:12:18",
+      "amount_cents": 4590
+     },
+     {
+      "occurred_at": "2020-06-15T13:18:14",
+      "amount_cents": 3779
+     },
+     {
+      "occurred_at": "2020-06-16T16:26:25",
+      "amount_cents": 3543
+     },
+     {
+      "occurred_at": "2020-06-17T22:07:56",
+      "amount_cents": 3869
+     },
+     {
+      "occurred_at": "2020-06-19T04:16:02",
+      "amount_cents": 4889
+     },
+     {
+      "occurred_at": "2020-06-20T12:15:48",
+      "amount_cents": 3756
+     },
+     {
+      "occurred_at": "2020-06-21T16:56:58",
+      "amount_cents": 4713
+     },
+     {
+      "occurred_at": "2020-06-23T00:02:58",
+      "amount_cents": 3801
+     },
+     {
+      "occurred_at": "2020-06-24T03:36:30",
+      "amount_cents": 5091
+     },
+     {
+      "occurred_at": "2020-06-25T10:12:17",
+      "amount_cents": 3552
+     },
+     {
+      "occurred_at": "2020-06-26T17:49:30",
+      "amount_cents": 4778
+     },
+     {
+      "occurred_at": "2020-06-28T00:48:08",
+      "amount_cents": 3884
+     },
+     {
+      "occurred_at": "2020-06-29T06:49:38",
+      "amount_cents": 5541
+     },
+     {
+      "occurred_at": "2020-06-30T12:33:10",
+      "amount_cents": 3515
+     },
+     {
+      "occurred_at": "2020-07-01T17:25:20",
+      "amount_cents": 5159
+     },
+     {
+      "occurred_at": "2020-07-02T23:51:10",
+      "amount_cents": 4738
+     },
+     {
+      "occurred_at": "2020-07-04T03:38:25",
+      "amount_cents": 3577
+     },
+     {
+      "occurred_at": "2020-07-05T10:30:01",
+      "amount_cents": 4623
+     },
+     {
+      "occurred_at": "2020-07-06T15:48:06",
+      "amount_cents": 5429
+     },
+     {
+      "occurred_at": "2020-07-07T21:22:56",
+      "amount_cents": 5594
+     },
+     {
+      "occurred_at": "2020-07-09T06:12:51",
+      "amount_cents": 5136
+     },
+     {
+      "occurred_at": "2020-07-10T12:08:11",
+      "amount_cents": 5042
+     },
+     {
+      "occurred_at": "2020-07-11T18:04:15",
+      "amount_cents": 4962
+     },
+     {
+      "occurred_at": "2020-07-12T21:24:00",
+      "amount_cents": 5140
+     },
+     {
+      "occurred_at": "2020-07-14T07:18:38",
+      "amount_cents": 5244
+     },
+     {
+      "occurred_at": "2020-07-15T11:23:36",
+      "amount_cents": 3522
+     },
+     {
+      "occurred_at": "2020-07-16T19:13:37",
+      "amount_cents": 4359
+     },
+     {
+      "occurred_at": "2020-07-17T21:53:30",
+      "amount_cents": 5441
+     },
+     {
+      "occurred_at": "2020-07-19T04:28:08",
+      "amount_cents": 5435
+     },
+     {
+      "occurred_at": "2020-07-20T10:55:14",
+      "amount_cents": 5124
+     },
+     {
+      "occurred_at": "2020-07-21T15:51:08",
+      "amount_cents": 4020
+     }
+    ]
+   }
+  },
+  {
+   "id": "new-card-online",
+   "title": "First payment on a new card",
+   "story": "No history at all, and the first payment is a large late-evening online order.",
+   "expect": "REVIEW",
+   "rule": null,
+   "python_score": 0.23511409759521484,
+   "request": {
+    "transaction_id": "demo-new-card-online",
+    "amount_cents": 80000,
+    "category": "shopping_net",
+    "occurred_at": "2020-07-20T23:10:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": []
+   }
+  },
+  {
+   "id": "late-groceries-large",
+   "title": "Huge late grocery bill",
+   "story": "An $800 grocery bill at 11 pm from a card that spends about $45 a visit.",
+   "expect": "REVIEW",
+   "rule": null,
+   "python_score": 0.3456873297691345,
+   "request": {
+    "transaction_id": "demo-late-groceries-large",
+    "amount_cents": 80000,
+    "category": "grocery_pos",
+    "occurred_at": "2020-07-21T23:20:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-24T07:09:21",
+      "amount_cents": 4783
+     },
+     {
+      "occurred_at": "2020-05-25T10:29:42",
+      "amount_cents": 5156
+     },
+     {
+      "occurred_at": "2020-05-26T17:55:06",
+      "amount_cents": 3591
+     },
+     {
+      "occurred_at": "2020-05-28T00:35:22",
+      "amount_cents": 4475
+     },
+     {
+      "occurred_at": "2020-05-29T04:47:54",
+      "amount_cents": 4003
+     },
+     {
+      "occurred_at": "2020-05-30T10:44:20",
+      "amount_cents": 3521
+     },
+     {
+      "occurred_at": "2020-05-31T18:38:34",
+      "amount_cents": 4049
+     },
+     {
+      "occurred_at": "2020-06-01T23:17:55",
+      "amount_cents": 4105
+     },
+     {
+      "occurred_at": "2020-06-03T05:14:19",
+      "amount_cents": 4420
+     },
+     {
+      "occurred_at": "2020-06-04T10:38:02",
+      "amount_cents": 4914
+     },
+     {
+      "occurred_at": "2020-06-05T18:13:23",
+      "amount_cents": 4405
+     },
+     {
+      "occurred_at": "2020-06-07T00:33:42",
+      "amount_cents": 4125
+     },
+     {
+      "occurred_at": "2020-06-08T05:15:15",
+      "amount_cents": 4611
+     },
+     {
+      "occurred_at": "2020-06-09T10:00:01",
+      "amount_cents": 4142
+     },
+     {
+      "occurred_at": "2020-06-10T15:48:21",
+      "amount_cents": 4328
+     },
+     {
+      "occurred_at": "2020-06-12T01:03:31",
+      "amount_cents": 5213
+     },
+     {
+      "occurred_at": "2020-06-13T06:14:57",
+      "amount_cents": 5320
+     },
+     {
+      "occurred_at": "2020-06-14T11:01:10",
+      "amount_cents": 4389
+     },
+     {
+      "occurred_at": "2020-06-15T17:30:21",
+      "amount_cents": 5037
+     },
+     {
+      "occurred_at": "2020-06-16T21:57:41",
+      "amount_cents": 5165
+     },
+     {
+      "occurred_at": "2020-06-18T03:23:05",
+      "amount_cents": 5193
+     },
+     {
+      "occurred_at": "2020-06-19T12:24:03",
+      "amount_cents": 5101
+     },
+     {
+      "occurred_at": "2020-06-20T16:47:52",
+      "amount_cents": 3633
+     },
+     {
+      "occurred_at": "2020-06-21T23:02:11",
+      "amount_cents": 4215
+     },
+     {
+      "occurred_at": "2020-06-23T05:30:18",
+      "amount_cents": 4360
+     },
+     {
+      "occurred_at": "2020-06-24T11:58:30",
+      "amount_cents": 3709
+     },
+     {
+      "occurred_at": "2020-06-25T15:58:59",
+      "amount_cents": 5121
+     },
+     {
+      "occurred_at": "2020-06-26T23:48:07",
+      "amount_cents": 4835
+     },
+     {
+      "occurred_at": "2020-06-28T06:47:10",
+      "amount_cents": 3935
+     },
+     {
+      "occurred_at": "2020-06-29T12:17:07",
+      "amount_cents": 3711
+     },
+     {
+      "occurred_at": "2020-06-30T15:51:13",
+      "amount_cents": 4726
+     },
+     {
+      "occurred_at": "2020-07-02T00:42:56",
+      "amount_cents": 3937
+     },
+     {
+      "occurred_at": "2020-07-03T05:59:53",
+      "amount_cents": 4902
+     },
+     {
+      "occurred_at": "2020-07-04T12:12:12",
+      "amount_cents": 4738
+     },
+     {
+      "occurred_at": "2020-07-05T17:15:43",
+      "amount_cents": 4101
+     },
+     {
+      "occurred_at": "2020-07-07T00:06:29",
+      "amount_cents": 5557
+     },
+     {
+      "occurred_at": "2020-07-08T06:25:43",
+      "amount_cents": 5295
+     },
+     {
+      "occurred_at": "2020-07-09T12:46:33",
+      "amount_cents": 5415
+     },
+     {
+      "occurred_at": "2020-07-10T18:45:12",
+      "amount_cents": 5053
+     },
+     {
+      "occurred_at": "2020-07-11T22:01:29",
+      "amount_cents": 5475
+     },
+     {
+      "occurred_at": "2020-07-13T05:01:49",
+      "amount_cents": 5070
+     },
+     {
+      "occurred_at": "2020-07-14T10:01:55",
+      "amount_cents": 4136
+     },
+     {
+      "occurred_at": "2020-07-15T17:37:52",
+      "amount_cents": 5528
+     },
+     {
+      "occurred_at": "2020-07-16T22:34:37",
+      "amount_cents": 5269
+     },
+     {
+      "occurred_at": "2020-07-18T05:16:55",
+      "amount_cents": 3681
+     },
+     {
+      "occurred_at": "2020-07-19T10:01:10",
+      "amount_cents": 3711
+     },
+     {
+      "occurred_at": "2020-07-20T15:30:33",
+      "amount_cents": 3842
+     }
+    ]
+   }
+  },
+  {
+   "id": "far-from-home",
+   "title": "Tickets across the country",
+   "story": "Entertainment thousands of kilometres from home, late at night, far above normal.",
+   "expect": "REVIEW",
+   "rule": null,
+   "python_score": 0.7951127886772156,
+   "request": {
+    "transaction_id": "demo-far-from-home",
+    "amount_cents": 80000,
+    "category": "entertainment",
+    "occurred_at": "2020-07-23T23:10:00",
+    "merchant": {
+     "lat": 34.05,
+     "lon": -118.24
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-26T04:11:57",
+      "amount_cents": 4603
+     },
+     {
+      "occurred_at": "2020-05-27T12:11:10",
+      "amount_cents": 5277
+     },
+     {
+      "occurred_at": "2020-05-28T18:53:48",
+      "amount_cents": 4284
+     },
+     {
+      "occurred_at": "2020-05-29T22:10:50",
+      "amount_cents": 3465
+     },
+     {
+      "occurred_at": "2020-05-31T05:25:21",
+      "amount_cents": 4082
+     },
+     {
+      "occurred_at": "2020-06-01T09:24:09",
+      "amount_cents": 4142
+     },
+     {
+      "occurred_at": "2020-06-02T18:08:02",
+      "amount_cents": 5576
+     },
+     {
+      "occurred_at": "2020-06-04T00:17:52",
+      "amount_cents": 4084
+     },
+     {
+      "occurred_at": "2020-06-05T05:11:38",
+      "amount_cents": 5294
+     },
+     {
+      "occurred_at": "2020-06-06T11:59:41",
+      "amount_cents": 5011
+     },
+     {
+      "occurred_at": "2020-06-07T18:47:42",
+      "amount_cents": 3415
+     },
+     {
+      "occurred_at": "2020-06-08T21:56:46",
+      "amount_cents": 3803
+     },
+     {
+      "occurred_at": "2020-06-10T03:35:01",
+      "amount_cents": 3436
+     },
+     {
+      "occurred_at": "2020-06-11T12:55:08",
+      "amount_cents": 4721
+     },
+     {
+      "occurred_at": "2020-06-12T16:12:34",
+      "amount_cents": 3815
+     },
+     {
+      "occurred_at": "2020-06-13T23:18:05",
+      "amount_cents": 3661
+     },
+     {
+      "occurred_at": "2020-06-15T07:04:05",
+      "amount_cents": 5263
+     },
+     {
+      "occurred_at": "2020-06-16T12:48:34",
+      "amount_cents": 3764
+     },
+     {
+      "occurred_at": "2020-06-17T17:55:54",
+      "amount_cents": 4089
+     },
+     {
+      "occurred_at": "2020-06-18T21:46:59",
+      "amount_cents": 4698
+     },
+     {
+      "occurred_at": "2020-06-20T06:56:52",
+      "amount_cents": 3452
+     },
+     {
+      "occurred_at": "2020-06-21T11:19:40",
+      "amount_cents": 4930
+     },
+     {
+      "occurred_at": "2020-06-22T18:31:38",
+      "amount_cents": 5617
+     },
+     {
+      "occurred_at": "2020-06-23T23:48:33",
+      "amount_cents": 3413
+     },
+     {
+      "occurred_at": "2020-06-25T03:32:31",
+      "amount_cents": 4944
+     },
+     {
+      "occurred_at": "2020-06-26T11:47:01",
+      "amount_cents": 4430
+     },
+     {
+      "occurred_at": "2020-06-27T19:02:03",
+      "amount_cents": 3827
+     },
+     {
+      "occurred_at": "2020-06-28T21:33:39",
+      "amount_cents": 3864
+     },
+     {
+      "occurred_at": "2020-06-30T04:28:23",
+      "amount_cents": 3830
+     },
+     {
+      "occurred_at": "2020-07-01T11:26:48",
+      "amount_cents": 3707
+     },
+     {
+      "occurred_at": "2020-07-02T18:50:03",
+      "amount_cents": 5391
+     },
+     {
+      "occurred_at": "2020-07-03T23:17:54",
+      "amount_cents": 3999
+     },
+     {
+      "occurred_at": "2020-07-05T03:41:50",
+      "amount_cents": 3665
+     },
+     {
+      "occurred_at": "2020-07-06T12:13:31",
+      "amount_cents": 5180
+     },
+     {
+      "occurred_at": "2020-07-07T17:45:12",
+      "amount_cents": 4706
+     },
+     {
+      "occurred_at": "2020-07-08T22:57:06",
+      "amount_cents": 4463
+     },
+     {
+      "occurred_at": "2020-07-10T03:14:34",
+      "amount_cents": 3835
+     },
+     {
+      "occurred_at": "2020-07-11T09:53:58",
+      "amount_cents": 4610
+     },
+     {
+      "occurred_at": "2020-07-12T16:29:06",
+      "amount_cents": 4528
+     },
+     {
+      "occurred_at": "2020-07-14T00:36:53",
+      "amount_cents": 5148
+     },
+     {
+      "occurred_at": "2020-07-15T04:30:55",
+      "amount_cents": 3994
+     },
+     {
+      "occurred_at": "2020-07-16T11:41:26",
+      "amount_cents": 4526
+     },
+     {
+      "occurred_at": "2020-07-17T15:22:24",
+      "amount_cents": 4774
+     },
+     {
+      "occurred_at": "2020-07-19T00:53:05",
+      "amount_cents": 3667
+     },
+     {
+      "occurred_at": "2020-07-20T06:34:29",
+      "amount_cents": 5463
+     },
+     {
+      "occurred_at": "2020-07-21T10:45:38",
+      "amount_cents": 3440
+     },
+     {
+      "occurred_at": "2020-07-22T18:39:08",
+      "amount_cents": 4498
+     }
+    ]
+   }
+  },
+  {
+   "id": "vet-2am",
+   "title": "Emergency vet at 2 am",
+   "story": "Could be a real emergency, could be fraud: exactly what a human should look at.",
+   "expect": "REVIEW",
+   "rule": null,
+   "python_score": 0.6563482880592346,
+   "request": {
+    "transaction_id": "demo-vet-2am",
+    "amount_cents": 80000,
+    "category": "kids_pets",
+    "occurred_at": "2020-07-25T02:15:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-27T08:25:38",
+      "amount_cents": 4917
+     },
+     {
+      "occurred_at": "2020-05-28T13:19:54",
+      "amount_cents": 5034
+     },
+     {
+      "occurred_at": "2020-05-29T20:44:57",
+      "amount_cents": 5134
+     },
+     {
+      "occurred_at": "2020-05-31T02:13:12",
+      "amount_cents": 5438
+     },
+     {
+      "occurred_at": "2020-06-01T07:00:47",
+      "amount_cents": 4516
+     },
+     {
+      "occurred_at": "2020-06-02T14:39:14",
+      "amount_cents": 5598
+     },
+     {
+      "occurred_at": "2020-06-03T20:02:17",
+      "amount_cents": 4171
+     },
+     {
+      "occurred_at": "2020-06-05T00:55:45",
+      "amount_cents": 3557
+     },
+     {
+      "occurred_at": "2020-06-06T08:48:24",
+      "amount_cents": 5235
+     },
+     {
+      "occurred_at": "2020-06-07T15:02:14",
+      "amount_cents": 3459
+     },
+     {
+      "occurred_at": "2020-06-08T20:32:56",
+      "amount_cents": 4412
+     },
+     {
+      "occurred_at": "2020-06-10T02:58:02",
+      "amount_cents": 4874
+     },
+     {
+      "occurred_at": "2020-06-11T07:05:05",
+      "amount_cents": 3738
+     },
+     {
+      "occurred_at": "2020-06-12T13:51:02",
+      "amount_cents": 3796
+     },
+     {
+      "occurred_at": "2020-06-13T18:32:08",
+      "amount_cents": 5419
+     },
+     {
+      "occurred_at": "2020-06-15T00:23:47",
+      "amount_cents": 3498
+     },
+     {
+      "occurred_at": "2020-06-16T08:34:28",
+      "amount_cents": 4275
+     },
+     {
+      "occurred_at": "2020-06-17T14:29:39",
+      "amount_cents": 3379
+     },
+     {
+      "occurred_at": "2020-06-18T21:36:27",
+      "amount_cents": 4634
+     },
+     {
+      "occurred_at": "2020-06-20T02:07:50",
+      "amount_cents": 4847
+     },
+     {
+      "occurred_at": "2020-06-21T08:45:48",
+      "amount_cents": 3977
+     },
+     {
+      "occurred_at": "2020-06-22T12:28:01",
+      "amount_cents": 5343
+     },
+     {
+      "occurred_at": "2020-06-23T20:02:37",
+      "amount_cents": 5464
+     },
+     {
+      "occurred_at": "2020-06-25T01:15:44",
+      "amount_cents": 5049
+     },
+     {
+      "occurred_at": "2020-06-26T09:45:04",
+      "amount_cents": 4735
+     },
+     {
+      "occurred_at": "2020-06-27T13:19:09",
+      "amount_cents": 4450
+     },
+     {
+      "occurred_at": "2020-06-28T19:36:40",
+      "amount_cents": 4401
+     },
+     {
+      "occurred_at": "2020-06-30T03:57:14",
+      "amount_cents": 5532
+     },
+     {
+      "occurred_at": "2020-07-01T07:17:35",
+      "amount_cents": 4097
+     },
+     {
+      "occurred_at": "2020-07-02T14:03:33",
+      "amount_cents": 3491
+     },
+     {
+      "occurred_at": "2020-07-03T19:21:38",
+      "amount_cents": 4619
+     },
+     {
+      "occurred_at": "2020-07-05T03:21:27",
+      "amount_cents": 4613
+     },
+     {
+      "occurred_at": "2020-07-06T06:22:50",
+      "amount_cents": 3639
+     },
+     {
+      "occurred_at": "2020-07-07T16:07:46",
+      "amount_cents": 4723
+     },
+     {
+      "occurred_at": "2020-07-08T19:18:05",
+      "amount_cents": 5609
+     },
+     {
+      "occurred_at": "2020-07-10T00:19:59",
+      "amount_cents": 4586
+     },
+     {
+      "occurred_at": "2020-07-11T09:15:24",
+      "amount_cents": 5123
+     },
+     {
+      "occurred_at": "2020-07-12T12:59:38",
+      "amount_cents": 4495
+     },
+     {
+      "occurred_at": "2020-07-13T20:10:44",
+      "amount_cents": 3638
+     },
+     {
+      "occurred_at": "2020-07-15T00:58:45",
+      "amount_cents": 4295
+     },
+     {
+      "occurred_at": "2020-07-16T09:55:13",
+      "amount_cents": 4361
+     },
+     {
+      "occurred_at": "2020-07-17T15:06:17",
+      "amount_cents": 5206
+     },
+     {
+      "occurred_at": "2020-07-18T18:36:30",
+      "amount_cents": 5591
+     },
+     {
+      "occurred_at": "2020-07-20T01:47:41",
+      "amount_cents": 3381
+     },
+     {
+      "occurred_at": "2020-07-21T09:56:28",
+      "amount_cents": 5505
+     },
+     {
+      "occurred_at": "2020-07-22T13:00:21",
+      "amount_cents": 3963
+     },
+     {
+      "occurred_at": "2020-07-23T18:47:26",
+      "amount_cents": 5299
+     }
+    ]
+   }
+  },
+  {
+   "id": "busy-day",
+   "title": "Unusually busy day",
+   "story": "The fifth purchase today, late evening, and by far the biggest.",
+   "expect": "REVIEW",
+   "rule": null,
+   "python_score": 0.10071134567260742,
+   "request": {
+    "transaction_id": "demo-busy-day",
+    "amount_cents": 80000,
+    "category": "home",
+    "occurred_at": "2020-07-24T23:15:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-27T06:40:05",
+      "amount_cents": 4548
+     },
+     {
+      "occurred_at": "2020-05-28T12:28:40",
+      "amount_cents": 5495
+     },
+     {
+      "occurred_at": "2020-05-29T16:49:27",
+      "amount_cents": 4405
+     },
+     {
+      "occurred_at": "2020-05-30T22:28:03",
+      "amount_cents": 5135
+     },
+     {
+      "occurred_at": "2020-06-01T06:55:23",
+      "amount_cents": 5335
+     },
+     {
+      "occurred_at": "2020-06-02T12:00:33",
+      "amount_cents": 4931
+     },
+     {
+      "occurred_at": "2020-06-03T18:56:25",
+      "amount_cents": 4922
+     },
+     {
+      "occurred_at": "2020-06-05T00:24:26",
+      "amount_cents": 3800
+     },
+     {
+      "occurred_at": "2020-06-06T04:28:13",
+      "amount_cents": 3528
+     },
+     {
+      "occurred_at": "2020-06-07T12:17:13",
+      "amount_cents": 5381
+     },
+     {
+      "occurred_at": "2020-06-08T15:44:01",
+      "amount_cents": 5540
+     },
+     {
+      "occurred_at": "2020-06-09T23:37:55",
+      "amount_cents": 5093
+     },
+     {
+      "occurred_at": "2020-06-11T03:58:29",
+      "amount_cents": 3606
+     },
+     {
+      "occurred_at": "2020-06-12T12:05:08",
+      "amount_cents": 5442
+     },
+     {
+      "occurred_at": "2020-06-13T16:47:02",
+      "amount_cents": 4357
+     },
+     {
+      "occurred_at": "2020-06-14T23:27:14",
+      "amount_cents": 4920
+     },
+     {
+      "occurred_at": "2020-06-16T03:39:26",
+      "amount_cents": 4500
+     },
+     {
+      "occurred_at": "2020-06-17T09:27:10",
+      "amount_cents": 3559
+     },
+     {
+      "occurred_at": "2020-06-18T16:02:48",
+      "amount_cents": 5047
+     },
+     {
+      "occurred_at": "2020-06-19T21:28:39",
+      "amount_cents": 4446
+     },
+     {
+      "occurred_at": "2020-06-21T06:21:40",
+      "amount_cents": 5506
+     },
+     {
+      "occurred_at": "2020-06-22T09:37:32",
+      "amount_cents": 4011
+     },
+     {
+      "occurred_at": "2020-06-23T17:06:20",
+      "amount_cents": 4631
+     },
+     {
+      "occurred_at": "2020-06-24T22:50:55",
+      "amount_cents": 4976
+     },
+     {
+      "occurred_at": "2020-06-26T03:35:30",
+      "amount_cents": 5015
+     },
+     {
+      "occurred_at": "2020-06-27T12:34:08",
+      "amount_cents": 5131
+     },
+     {
+      "occurred_at": "2020-06-28T17:34:26",
+      "amount_cents": 4104
+     },
+     {
+      "occurred_at": "2020-06-30T00:42:34",
+      "amount_cents": 4725
+     },
+     {
+      "occurred_at": "2020-07-01T07:10:08",
+      "amount_cents": 5503
+     },
+     {
+      "occurred_at": "2020-07-02T12:42:45",
+      "amount_cents": 5093
+     },
+     {
+      "occurred_at": "2020-07-03T16:08:04",
+      "amount_cents": 3828
+     },
+     {
+      "occurred_at": "2020-07-04T22:04:41",
+      "amount_cents": 4864
+     },
+     {
+      "occurred_at": "2020-07-06T05:37:03",
+      "amount_cents": 3869
+     },
+     {
+      "occurred_at": "2020-07-07T10:39:10",
+      "amount_cents": 5336
+     },
+     {
+      "occurred_at": "2020-07-08T18:59:33",
+      "amount_cents": 5483
+     },
+     {
+      "occurred_at": "2020-07-09T21:33:31",
+      "amount_cents": 5356
+     },
+     {
+      "occurred_at": "2020-07-11T04:34:04",
+      "amount_cents": 5505
+     },
+     {
+      "occurred_at": "2020-07-12T12:12:53",
+      "amount_cents": 3798
+     },
+     {
+      "occurred_at": "2020-07-13T17:22:38",
+      "amount_cents": 5462
+     },
+     {
+      "occurred_at": "2020-07-14T23:34:56",
+      "amount_cents": 4396
+     },
+     {
+      "occurred_at": "2020-07-16T06:49:21",
+      "amount_cents": 3955
+     },
+     {
+      "occurred_at": "2020-07-17T13:14:19",
+      "amount_cents": 4593
+     },
+     {
+      "occurred_at": "2020-07-18T15:39:53",
+      "amount_cents": 5306
+     },
+     {
+      "occurred_at": "2020-07-19T22:34:05",
+      "amount_cents": 3634
+     },
+     {
+      "occurred_at": "2020-07-21T05:51:01",
+      "amount_cents": 3894
+     },
+     {
+      "occurred_at": "2020-07-22T12:29:33",
+      "amount_cents": 3778
+     },
+     {
+      "occurred_at": "2020-07-23T18:14:48",
+      "amount_cents": 5505
+     },
+     {
+      "occurred_at": "2020-07-24T16:15:00",
+      "amount_cents": 9000
+     },
+     {
+      "occurred_at": "2020-07-24T18:15:00",
+      "amount_cents": 6000
+     },
+     {
+      "occurred_at": "2020-07-24T20:15:00",
+      "amount_cents": 8500
+     },
+     {
+      "occurred_at": "2020-07-24T22:15:00",
+      "amount_cents": 7000
+     }
+    ]
+   }
+  },
+  {
+   "id": "night-burst",
+   "title": "Night-time spending spree",
+   "story": "Third large online purchase within an hour, close to midnight.",
+   "expect": "DECLINE",
+   "rule": null,
+   "python_score": 0.9943819642066956,
+   "request": {
+    "transaction_id": "demo-night-burst",
+    "amount_cents": 98000,
+    "category": "shopping_net",
+    "occurred_at": "2020-07-01T23:40:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-06-05T00:45:06",
+      "amount_cents": 2150
+     },
+     {
+      "occurred_at": "2020-06-08T00:04:17",
+      "amount_cents": 2007
+     },
+     {
+      "occurred_at": "2020-06-10T23:04:44",
+      "amount_cents": 2236
+     },
+     {
+      "occurred_at": "2020-06-13T22:40:52",
+      "amount_cents": 1564
+     },
+     {
+      "occurred_at": "2020-06-16T23:47:52",
+      "amount_cents": 2072
+     },
+     {
+      "occurred_at": "2020-06-19T22:37:02",
+      "amount_cents": 2216
+     },
+     {
+      "occurred_at": "2020-06-22T23:06:05",
+      "amount_cents": 2048
+     },
+     {
+      "occurred_at": "2020-06-25T22:51:20",
+      "amount_cents": 2360
+     },
+     {
+      "occurred_at": "2020-06-28T22:20:33",
+      "amount_cents": 1861
+     },
+     {
+      "occurred_at": "2020-07-01T22:55:00",
+      "amount_cents": 87000
+     },
+     {
+      "occurred_at": "2020-07-01T23:10:00",
+      "amount_cents": 91000
+     }
+    ]
+   }
+  },
+  {
+   "id": "after-midnight-online",
+   "title": "Online order after midnight",
+   "story": "Same card and amount as the 11 pm order, but at 00:20. The hour matters a lot to this model.",
+   "expect": "DECLINE",
+   "rule": null,
+   "python_score": 0.9785730242729187,
+   "request": {
+    "transaction_id": "demo-after-midnight-online",
+    "amount_cents": 82000,
+    "category": "shopping_net",
+    "occurred_at": "2020-07-22T00:20:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-24T05:24:05",
+      "amount_cents": 5277
+     },
+     {
+      "occurred_at": "2020-05-25T10:44:47",
+      "amount_cents": 4120
+     },
+     {
+      "occurred_at": "2020-05-26T20:10:31",
+      "amount_cents": 5135
+     },
+     {
+      "occurred_at": "2020-05-27T23:20:22",
+      "amount_cents": 4934
+     },
+     {
+      "occurred_at": "2020-05-29T05:42:54",
+      "amount_cents": 4466
+     },
+     {
+      "occurred_at": "2020-05-30T11:39:44",
+      "amount_cents": 4290
+     },
+     {
+      "occurred_at": "2020-05-31T18:03:27",
+      "amount_cents": 4145
+     },
+     {
+      "occurred_at": "2020-06-02T00:17:31",
+      "amount_cents": 4627
+     },
+     {
+      "occurred_at": "2020-06-03T05:09:12",
+      "amount_cents": 4777
+     },
+     {
+      "occurred_at": "2020-06-04T11:54:37",
+      "amount_cents": 4662
+     },
+     {
+      "occurred_at": "2020-06-05T17:55:23",
+      "amount_cents": 5155
+     },
+     {
+      "occurred_at": "2020-06-07T01:49:48",
+      "amount_cents": 5410
+     },
+     {
+      "occurred_at": "2020-06-08T06:49:28",
+      "amount_cents": 3498
+     },
+     {
+      "occurred_at": "2020-06-09T11:27:03",
+      "amount_cents": 3408
+     },
+     {
+      "occurred_at": "2020-06-10T17:47:23",
+      "amount_cents": 4102
+     },
+     {
+      "occurred_at": "2020-06-11T23:51:59",
+      "amount_cents": 4708
+     },
+     {
+      "occurred_at": "2020-06-13T05:12:18",
+      "amount_cents": 4590
+     },
+     {
+      "occurred_at": "2020-06-14T14:18:14",
+      "amount_cents": 3779
+     },
+     {
+      "occurred_at": "2020-06-15T17:26:25",
+      "amount_cents": 3543
+     },
+     {
+      "occurred_at": "2020-06-16T23:07:56",
+      "amount_cents": 3869
+     },
+     {
+      "occurred_at": "2020-06-18T05:16:02",
+      "amount_cents": 4889
+     },
+     {
+      "occurred_at": "2020-06-19T13:15:48",
+      "amount_cents": 3756
+     },
+     {
+      "occurred_at": "2020-06-20T17:56:58",
+      "amount_cents": 4713
+     },
+     {
+      "occurred_at": "2020-06-22T01:02:58",
+      "amount_cents": 3801
+     },
+     {
+      "occurred_at": "2020-06-23T04:36:30",
+      "amount_cents": 5091
+     },
+     {
+      "occurred_at": "2020-06-24T11:12:17",
+      "amount_cents": 3552
+     },
+     {
+      "occurred_at": "2020-06-25T18:49:30",
+      "amount_cents": 4778
+     },
+     {
+      "occurred_at": "2020-06-27T01:48:08",
+      "amount_cents": 3884
+     },
+     {
+      "occurred_at": "2020-06-28T07:49:38",
+      "amount_cents": 5541
+     },
+     {
+      "occurred_at": "2020-06-29T13:33:10",
+      "amount_cents": 3515
+     },
+     {
+      "occurred_at": "2020-06-30T18:25:20",
+      "amount_cents": 5159
+     },
+     {
+      "occurred_at": "2020-07-02T00:51:10",
+      "amount_cents": 4738
+     },
+     {
+      "occurred_at": "2020-07-03T04:38:25",
+      "amount_cents": 3577
+     },
+     {
+      "occurred_at": "2020-07-04T11:30:01",
+      "amount_cents": 4623
+     },
+     {
+      "occurred_at": "2020-07-05T16:48:06",
+      "amount_cents": 5429
+     },
+     {
+      "occurred_at": "2020-07-06T22:22:56",
+      "amount_cents": 5594
+     },
+     {
+      "occurred_at": "2020-07-08T07:12:51",
+      "amount_cents": 5136
+     },
+     {
+      "occurred_at": "2020-07-09T13:08:11",
+      "amount_cents": 5042
+     },
+     {
+      "occurred_at": "2020-07-10T19:04:15",
+      "amount_cents": 4962
+     },
+     {
+      "occurred_at": "2020-07-11T22:24:00",
+      "amount_cents": 5140
+     },
+     {
+      "occurred_at": "2020-07-13T08:18:38",
+      "amount_cents": 5244
+     },
+     {
+      "occurred_at": "2020-07-14T12:23:36",
+      "amount_cents": 3522
+     },
+     {
+      "occurred_at": "2020-07-15T20:13:37",
+      "amount_cents": 4359
+     },
+     {
+      "occurred_at": "2020-07-16T22:53:30",
+      "amount_cents": 5441
+     },
+     {
+      "occurred_at": "2020-07-18T05:28:08",
+      "amount_cents": 5435
+     },
+     {
+      "occurred_at": "2020-07-19T11:55:14",
+      "amount_cents": 5124
+     },
+     {
+      "occurred_at": "2020-07-20T16:51:08",
+      "amount_cents": 4020
+     }
+    ]
+   }
+  },
+  {
+   "id": "grocery-2am",
+   "title": "Supermarket at 2 am",
+   "story": "A $350 grocery charge at 2 am on a card that shops in the afternoon.",
+   "expect": "DECLINE",
+   "rule": null,
+   "python_score": 0.99888676404953,
+   "request": {
+    "transaction_id": "demo-grocery-2am",
+    "amount_cents": 35000,
+    "category": "grocery_pos",
+    "occurred_at": "2020-07-26T02:10:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-28T06:50:03",
+      "amount_cents": 4889
+     },
+     {
+      "occurred_at": "2020-05-29T12:51:03",
+      "amount_cents": 4690
+     },
+     {
+      "occurred_at": "2020-05-30T18:25:35",
+      "amount_cents": 5616
+     },
+     {
+      "occurred_at": "2020-06-01T01:31:22",
+      "amount_cents": 3837
+     },
+     {
+      "occurred_at": "2020-06-02T07:42:01",
+      "amount_cents": 4444
+     },
+     {
+      "occurred_at": "2020-06-03T16:04:11",
+      "amount_cents": 4422
+     },
+     {
+      "occurred_at": "2020-06-04T19:36:39",
+      "amount_cents": 5304
+     },
+     {
+      "occurred_at": "2020-06-06T02:20:15",
+      "amount_cents": 4012
+     },
+     {
+      "occurred_at": "2020-06-07T09:07:23",
+      "amount_cents": 4064
+     },
+     {
+      "occurred_at": "2020-06-08T15:07:17",
+      "amount_cents": 3830
+     },
+     {
+      "occurred_at": "2020-06-09T21:19:28",
+      "amount_cents": 4294
+     },
+     {
+      "occurred_at": "2020-06-11T00:10:28",
+      "amount_cents": 4282
+     },
+     {
+      "occurred_at": "2020-06-12T09:56:21",
+      "amount_cents": 4421
+     },
+     {
+      "occurred_at": "2020-06-13T15:52:51",
+      "amount_cents": 4934
+     },
+     {
+      "occurred_at": "2020-06-14T21:08:01",
+      "amount_cents": 4234
+     },
+     {
+      "occurred_at": "2020-06-16T02:20:12",
+      "amount_cents": 3827
+     },
+     {
+      "occurred_at": "2020-06-17T06:54:42",
+      "amount_cents": 5620
+     },
+     {
+      "occurred_at": "2020-06-18T14:45:00",
+      "amount_cents": 5007
+     },
+     {
+      "occurred_at": "2020-06-19T18:40:53",
+      "amount_cents": 5430
+     },
+     {
+      "occurred_at": "2020-06-21T00:44:56",
+      "amount_cents": 4305
+     },
+     {
+      "occurred_at": "2020-06-22T07:54:09",
+      "amount_cents": 4139
+     },
+     {
+      "occurred_at": "2020-06-23T13:04:06",
+      "amount_cents": 5330
+     },
+     {
+      "occurred_at": "2020-06-24T20:28:42",
+      "amount_cents": 5571
+     },
+     {
+      "occurred_at": "2020-06-26T04:03:46",
+      "amount_cents": 5114
+     },
+     {
+      "occurred_at": "2020-06-27T07:40:14",
+      "amount_cents": 4160
+     },
+     {
+      "occurred_at": "2020-06-28T12:34:06",
+      "amount_cents": 3575
+     },
+     {
+      "occurred_at": "2020-06-29T20:17:37",
+      "amount_cents": 4314
+     },
+     {
+      "occurred_at": "2020-07-01T04:00:27",
+      "amount_cents": 4146
+     },
+     {
+      "occurred_at": "2020-07-02T09:07:31",
+      "amount_cents": 3829
+     },
+     {
+      "occurred_at": "2020-07-03T14:44:03",
+      "amount_cents": 3762
+     },
+     {
+      "occurred_at": "2020-07-04T21:51:55",
+      "amount_cents": 3930
+     },
+     {
+      "occurred_at": "2020-07-06T03:07:57",
+      "amount_cents": 4888
+     },
+     {
+      "occurred_at": "2020-07-07T09:10:20",
+      "amount_cents": 5175
+     },
+     {
+      "occurred_at": "2020-07-08T14:43:14",
+      "amount_cents": 4698
+     },
+     {
+      "occurred_at": "2020-07-09T19:06:35",
+      "amount_cents": 5138
+     },
+     {
+      "occurred_at": "2020-07-11T02:17:50",
+      "amount_cents": 5551
+     },
+     {
+      "occurred_at": "2020-07-12T08:50:33",
+      "amount_cents": 5419
+     },
+     {
+      "occurred_at": "2020-07-13T14:01:44",
+      "amount_cents": 5501
+     },
+     {
+      "occurred_at": "2020-07-14T20:36:27",
+      "amount_cents": 3896
+     },
+     {
+      "occurred_at": "2020-07-16T04:05:36",
+      "amount_cents": 5376
+     },
+     {
+      "occurred_at": "2020-07-17T07:56:46",
+      "amount_cents": 5494
+     },
+     {
+      "occurred_at": "2020-07-18T13:02:26",
+      "amount_cents": 5274
+     },
+     {
+      "occurred_at": "2020-07-19T20:20:19",
+      "amount_cents": 5571
+     },
+     {
+      "occurred_at": "2020-07-21T01:17:29",
+      "amount_cents": 4152
+     },
+     {
+      "occurred_at": "2020-07-22T07:52:48",
+      "amount_cents": 3704
+     },
+     {
+      "occurred_at": "2020-07-23T14:47:20",
+      "amount_cents": 3476
+     },
+     {
+      "occurred_at": "2020-07-24T19:23:44",
+      "amount_cents": 5211
+     }
+    ]
+   }
+  },
+  {
+   "id": "tickets-2am",
+   "title": "Tickets at 2 am",
+   "story": "$850 of entertainment at 2 am, nearly twenty times the usual spend.",
+   "expect": "DECLINE",
+   "rule": null,
+   "python_score": 0.9827014803886414,
+   "request": {
+    "transaction_id": "demo-tickets-2am",
+    "amount_cents": 85000,
+    "category": "entertainment",
+    "occurred_at": "2020-07-27T02:05:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-29T07:55:57",
+      "amount_cents": 5292
+     },
+     {
+      "occurred_at": "2020-05-30T12:51:00",
+      "amount_cents": 4095
+     },
+     {
+      "occurred_at": "2020-05-31T19:44:06",
+      "amount_cents": 3504
+     },
+     {
+      "occurred_at": "2020-06-02T01:13:03",
+      "amount_cents": 4786
+     },
+     {
+      "occurred_at": "2020-06-03T06:06:55",
+      "amount_cents": 4153
+     },
+     {
+      "occurred_at": "2020-06-04T13:22:32",
+      "amount_cents": 4053
+     },
+     {
+      "occurred_at": "2020-06-05T19:46:51",
+      "amount_cents": 3563
+     },
+     {
+      "occurred_at": "2020-06-07T03:45:38",
+      "amount_cents": 4586
+     },
+     {
+      "occurred_at": "2020-06-08T06:23:00",
+      "amount_cents": 3892
+     },
+     {
+      "occurred_at": "2020-06-09T14:20:54",
+      "amount_cents": 3653
+     },
+     {
+      "occurred_at": "2020-06-10T21:31:13",
+      "amount_cents": 5352
+     },
+     {
+      "occurred_at": "2020-06-12T01:28:06",
+      "amount_cents": 3545
+     },
+     {
+      "occurred_at": "2020-06-13T07:03:26",
+      "amount_cents": 4169
+     },
+     {
+      "occurred_at": "2020-06-14T15:43:43",
+      "amount_cents": 3737
+     },
+     {
+      "occurred_at": "2020-06-15T19:00:07",
+      "amount_cents": 5526
+     },
+     {
+      "occurred_at": "2020-06-17T01:37:33",
+      "amount_cents": 4507
+     },
+     {
+      "occurred_at": "2020-06-18T09:17:45",
+      "amount_cents": 4411
+     },
+     {
+      "occurred_at": "2020-06-19T15:30:28",
+      "amount_cents": 3828
+     },
+     {
+      "occurred_at": "2020-06-20T20:48:25",
+      "amount_cents": 4882
+     },
+     {
+      "occurred_at": "2020-06-22T01:25:00",
+      "amount_cents": 4165
+     },
+     {
+      "occurred_at": "2020-06-23T07:01:29",
+      "amount_cents": 5181
+     },
+     {
+      "occurred_at": "2020-06-24T13:08:25",
+      "amount_cents": 4552
+     },
+     {
+      "occurred_at": "2020-06-25T21:48:08",
+      "amount_cents": 5601
+     },
+     {
+      "occurred_at": "2020-06-27T00:18:02",
+      "amount_cents": 4246
+     },
+     {
+      "occurred_at": "2020-06-28T07:29:13",
+      "amount_cents": 3390
+     },
+     {
+      "occurred_at": "2020-06-29T13:17:20",
+      "amount_cents": 4796
+     },
+     {
+      "occurred_at": "2020-06-30T20:35:55",
+      "amount_cents": 3505
+     },
+     {
+      "occurred_at": "2020-07-02T00:14:07",
+      "amount_cents": 4773
+     },
+     {
+      "occurred_at": "2020-07-03T06:36:45",
+      "amount_cents": 5407
+     },
+     {
+      "occurred_at": "2020-07-04T15:29:15",
+      "amount_cents": 5568
+     },
+     {
+      "occurred_at": "2020-07-05T19:23:14",
+      "amount_cents": 5179
+     },
+     {
+      "occurred_at": "2020-07-07T03:46:38",
+      "amount_cents": 5017
+     },
+     {
+      "occurred_at": "2020-07-08T07:21:57",
+      "amount_cents": 4684
+     },
+     {
+      "occurred_at": "2020-07-09T13:00:20",
+      "amount_cents": 4306
+     },
+     {
+      "occurred_at": "2020-07-10T21:31:42",
+      "amount_cents": 4241
+     },
+     {
+      "occurred_at": "2020-07-12T01:50:20",
+      "amount_cents": 4292
+     },
+     {
+      "occurred_at": "2020-07-13T06:15:38",
+      "amount_cents": 4049
+     },
+     {
+      "occurred_at": "2020-07-14T14:30:13",
+      "amount_cents": 4000
+     },
+     {
+      "occurred_at": "2020-07-15T19:25:48",
+      "amount_cents": 3743
+     },
+     {
+      "occurred_at": "2020-07-17T00:14:55",
+      "amount_cents": 5591
+     },
+     {
+      "occurred_at": "2020-07-18T09:27:47",
+      "amount_cents": 4931
+     },
+     {
+      "occurred_at": "2020-07-19T15:20:38",
+      "amount_cents": 4940
+     },
+     {
+      "occurred_at": "2020-07-20T21:54:22",
+      "amount_cents": 5180
+     },
+     {
+      "occurred_at": "2020-07-22T00:35:05",
+      "amount_cents": 5297
+     },
+     {
+      "occurred_at": "2020-07-23T07:35:50",
+      "amount_cents": 3424
+     },
+     {
+      "occurred_at": "2020-07-24T15:42:25",
+      "amount_cents": 4158
+     },
+     {
+      "occurred_at": "2020-07-25T19:48:56",
+      "amount_cents": 4344
+     }
+    ]
+   }
+  },
+  {
+   "id": "card-testing",
+   "title": "Small tests, then a big one",
+   "story": "Three tiny charges in ten minutes, then a large online order at 1:30 am.",
+   "expect": "DECLINE",
+   "rule": null,
+   "python_score": 0.9635560512542725,
+   "request": {
+    "transaction_id": "demo-card-testing",
+    "amount_cents": 90000,
+    "category": "shopping_net",
+    "occurred_at": "2020-07-29T01:30:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": false,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-05-31T05:34:20",
+      "amount_cents": 4674
+     },
+     {
+      "occurred_at": "2020-06-01T12:54:20",
+      "amount_cents": 4131
+     },
+     {
+      "occurred_at": "2020-06-02T18:34:37",
+      "amount_cents": 3387
+     },
+     {
+      "occurred_at": "2020-06-04T02:27:29",
+      "amount_cents": 3561
+     },
+     {
+      "occurred_at": "2020-06-05T09:18:25",
+      "amount_cents": 3463
+     },
+     {
+      "occurred_at": "2020-06-06T15:25:14",
+      "amount_cents": 4905
+     },
+     {
+      "occurred_at": "2020-06-07T19:27:29",
+      "amount_cents": 4122
+     },
+     {
+      "occurred_at": "2020-06-08T23:48:27",
+      "amount_cents": 3536
+     },
+     {
+      "occurred_at": "2020-06-10T07:07:56",
+      "amount_cents": 4867
+     },
+     {
+      "occurred_at": "2020-06-11T12:48:44",
+      "amount_cents": 4917
+     },
+     {
+      "occurred_at": "2020-06-12T20:52:41",
+      "amount_cents": 3943
+     },
+     {
+      "occurred_at": "2020-06-14T00:29:08",
+      "amount_cents": 4973
+     },
+     {
+      "occurred_at": "2020-06-15T07:33:04",
+      "amount_cents": 5008
+     },
+     {
+      "occurred_at": "2020-06-16T12:33:50",
+      "amount_cents": 4766
+     },
+     {
+      "occurred_at": "2020-06-17T19:22:14",
+      "amount_cents": 5068
+     },
+     {
+      "occurred_at": "2020-06-19T01:51:44",
+      "amount_cents": 4943
+     },
+     {
+      "occurred_at": "2020-06-20T06:53:37",
+      "amount_cents": 4667
+     },
+     {
+      "occurred_at": "2020-06-21T11:46:12",
+      "amount_cents": 4995
+     },
+     {
+      "occurred_at": "2020-06-22T17:44:03",
+      "amount_cents": 5492
+     },
+     {
+      "occurred_at": "2020-06-24T02:07:06",
+      "amount_cents": 3916
+     },
+     {
+      "occurred_at": "2020-06-25T08:08:19",
+      "amount_cents": 4158
+     },
+     {
+      "occurred_at": "2020-06-26T14:57:38",
+      "amount_cents": 5067
+     },
+     {
+      "occurred_at": "2020-06-27T21:17:32",
+      "amount_cents": 3426
+     },
+     {
+      "occurred_at": "2020-06-29T02:38:34",
+      "amount_cents": 3880
+     },
+     {
+      "occurred_at": "2020-06-30T06:41:21",
+      "amount_cents": 4951
+     },
+     {
+      "occurred_at": "2020-07-01T14:44:14",
+      "amount_cents": 4263
+     },
+     {
+      "occurred_at": "2020-07-02T20:59:50",
+      "amount_cents": 3413
+     },
+     {
+      "occurred_at": "2020-07-04T02:48:59",
+      "amount_cents": 5014
+     },
+     {
+      "occurred_at": "2020-07-05T06:06:02",
+      "amount_cents": 3645
+     },
+     {
+      "occurred_at": "2020-07-06T14:10:49",
+      "amount_cents": 4783
+     },
+     {
+      "occurred_at": "2020-07-07T19:54:48",
+      "amount_cents": 5340
+     },
+     {
+      "occurred_at": "2020-07-09T01:56:56",
+      "amount_cents": 5356
+     },
+     {
+      "occurred_at": "2020-07-10T07:04:01",
+      "amount_cents": 4611
+     },
+     {
+      "occurred_at": "2020-07-11T13:59:49",
+      "amount_cents": 4614
+     },
+     {
+      "occurred_at": "2020-07-12T17:48:56",
+      "amount_cents": 3669
+     },
+     {
+      "occurred_at": "2020-07-14T00:21:05",
+      "amount_cents": 3392
+     },
+     {
+      "occurred_at": "2020-07-15T08:59:41",
+      "amount_cents": 4784
+     },
+     {
+      "occurred_at": "2020-07-16T12:59:57",
+      "amount_cents": 4810
+     },
+     {
+      "occurred_at": "2020-07-17T18:32:52",
+      "amount_cents": 4888
+     },
+     {
+      "occurred_at": "2020-07-18T23:42:24",
+      "amount_cents": 3432
+     },
+     {
+      "occurred_at": "2020-07-20T05:52:13",
+      "amount_cents": 5374
+     },
+     {
+      "occurred_at": "2020-07-21T14:14:44",
+      "amount_cents": 5031
+     },
+     {
+      "occurred_at": "2020-07-22T19:35:54",
+      "amount_cents": 3650
+     },
+     {
+      "occurred_at": "2020-07-24T00:55:21",
+      "amount_cents": 4673
+     },
+     {
+      "occurred_at": "2020-07-25T05:37:15",
+      "amount_cents": 4644
+     },
+     {
+      "occurred_at": "2020-07-26T14:22:36",
+      "amount_cents": 3561
+     },
+     {
+      "occurred_at": "2020-07-27T19:54:09",
+      "amount_cents": 4989
+     },
+     {
+      "occurred_at": "2020-07-29T01:10:00",
+      "amount_cents": 150
+     },
+     {
+      "occurred_at": "2020-07-29T01:15:00",
+      "amount_cents": 250
+     },
+     {
+      "occurred_at": "2020-07-29T01:20:00",
+      "amount_cents": 100
+     }
+    ]
+   }
+  },
+  {
+   "id": "blocked-card",
+   "title": "Card reported stolen",
+   "story": "An ordinary purchase, but the card was blocked. Hard rules run before the model.",
+   "expect": "DECLINE",
+   "rule": "blocked_card",
+   "python_score": 4.76837158203125e-07,
+   "request": {
+    "transaction_id": "demo-blocked-card",
+    "amount_cents": 4500,
+    "category": "grocery_pos",
+    "occurred_at": "2020-07-30T12:00:00",
+    "merchant": {
+     "lat": 39.97,
+     "lon": -75.12
+    },
+    "card": {
+     "blocked": true,
+     "holder_birth_date": "1986-04-11",
+     "home": {
+      "lat": 39.95,
+      "lon": -75.16
+     },
+     "city_population": 150000
+    },
+    "history": [
+     {
+      "occurred_at": "2020-06-01T16:30:06",
+      "amount_cents": 4376
+     },
+     {
+      "occurred_at": "2020-06-02T23:09:07",
+      "amount_cents": 4209
+     },
+     {
+      "occurred_at": "2020-06-04T04:04:47",
+      "amount_cents": 6226
+     },
+     {
+      "occurred_at": "2020-06-05T12:04:10",
+      "amount_cents": 3776
+     },
+     {
+      "occurred_at": "2020-06-06T18:00:30",
+      "amount_cents": 5043
+     },
+     {
+      "occurred_at": "2020-06-08T00:12:49",
+      "amount_cents": 4519
+     },
+     {
+      "occurred_at": "2020-06-09T05:02:40",
+      "amount_cents": 5174
+     },
+     {
+      "occurred_at": "2020-06-10T10:40:22",
+      "amount_cents": 5221
+     },
+     {
+      "occurred_at": "2020-06-11T18:26:58",
+      "amount_cents": 5931
+     },
+     {
+      "occurred_at": "2020-06-12T22:37:24",
+      "amount_cents": 4270
+     },
+     {
+      "occurred_at": "2020-06-14T04:11:49",
+      "amount_cents": 5260
+     },
+     {
+      "occurred_at": "2020-06-15T10:16:20",
+      "amount_cents": 4295
+     },
+     {
+      "occurred_at": "2020-06-16T19:31:41",
+      "amount_cents": 5435
+     },
+     {
+      "occurred_at": "2020-06-18T00:05:15",
+      "amount_cents": 5469
+     },
+     {
+      "occurred_at": "2020-06-19T07:56:17",
+      "amount_cents": 5201
+     },
+     {
+      "occurred_at": "2020-06-20T10:13:03",
+      "amount_cents": 5102
+     },
+     {
+      "occurred_at": "2020-06-21T19:49:06",
+      "amount_cents": 5259
+     },
+     {
+      "occurred_at": "2020-06-23T01:35:20",
+      "amount_cents": 3913
+     },
+     {
+      "occurred_at": "2020-06-24T07:44:41",
+      "amount_cents": 5345
+     },
+     {
+      "occurred_at": "2020-06-25T11:58:02",
+      "amount_cents": 4168
+     },
+     {
+      "occurred_at": "2020-06-26T18:14:33",
+      "amount_cents": 5007
+     },
+     {
+      "occurred_at": "2020-06-28T01:25:49",
+      "amount_cents": 5554
+     },
+     {
+      "occurred_at": "2020-06-29T07:44:56",
+      "amount_cents": 5819
+     },
+     {
+      "occurred_at": "2020-06-30T11:56:55",
+      "amount_cents": 3990
+     },
+     {
+      "occurred_at": "2020-07-01T17:58:00",
+      "amount_cents": 3842
+     },
+     {
+      "occurred_at": "2020-07-03T00:00:13",
+      "amount_cents": 5142
+     },
+     {
+      "occurred_at": "2020-07-04T07:29:00",
+      "amount_cents": 5827
+     },
+     {
+      "occurred_at": "2020-07-05T10:35:30",
+      "amount_cents": 4826
+     },
+     {
+      "occurred_at": "2020-07-06T18:11:03",
+      "amount_cents": 5874
+     },
+     {
+      "occurred_at": "2020-07-07T23:54:33",
+      "amount_cents": 5447
+     },
+     {
+      "occurred_at": "2020-07-09T07:19:46",
+      "amount_cents": 5793
+     },
+     {
+      "occurred_at": "2020-07-10T11:49:33",
+      "amount_cents": 4028
+     },
+     {
+      "occurred_at": "2020-07-11T18:31:35",
+      "amount_cents": 5368
+     },
+     {
+      "occurred_at": "2020-07-13T00:09:09",
+      "amount_cents": 6135
+     },
+     {
+      "occurred_at": "2020-07-14T04:53:28",
+      "amount_cents": 5098
+     },
+     {
+      "occurred_at": "2020-07-15T10:57:13",
+      "amount_cents": 4899
+     },
+     {
+      "occurred_at": "2020-07-16T19:48:29",
+      "amount_cents": 3974
+     },
+     {
+      "occurred_at": "2020-07-17T23:24:57",
+      "amount_cents": 6045
+     },
+     {
+      "occurred_at": "2020-07-19T06:16:05",
+      "amount_cents": 4855
+     },
+     {
+      "occurred_at": "2020-07-20T11:08:43",
+      "amount_cents": 5300
+     },
+     {
+      "occurred_at": "2020-07-21T18:21:40",
+      "amount_cents": 5283
+     },
+     {
+      "occurred_at": "2020-07-22T22:17:15",
+      "amount_cents": 4841
+     },
+     {
+      "occurred_at": "2020-07-24T06:45:12",
+      "amount_cents": 6041
+     },
+     {
+      "occurred_at": "2020-07-25T10:52:34",
+      "amount_cents": 5097
+     },
+     {
+      "occurred_at": "2020-07-26T18:45:28",
+      "amount_cents": 5545
+     },
+     {
+      "occurred_at": "2020-07-28T00:54:16",
+      "amount_cents": 3900
+     },
+     {
+      "occurred_at": "2020-07-29T06:19:06",
+      "amount_cents": 6065
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict: real-time payment decisions</title>
+<meta name="description" content="A payment arrives. Verdict approves it, sends it to a human, or declines it, and says why, in under a millisecond.">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#payment">Skip to the payment</a>
+<header class="top">
+  <span class="brand">Verdict</span>
+  <nav aria-label="Site">
+    <a href="#how">How it works</a>
+    <a href="#limits">Limits</a>
+    <a href="https://github.com/feozkefe/verdict-payments" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section id="payment" class="card" aria-labelledby="payment-title">
+    <p class="eyebrow">Pending payment</p>
+    <h1 id="payment-title">Loading…</h1>
+    <p id="story" class="story"></p>
+
+    <dl class="facts">
+      <div><dt>Amount</dt><dd id="f-amount">–</dd></div>
+      <div><dt>Merchant</dt><dd id="f-category">–</dd></div>
+      <div><dt>When</dt><dd id="f-when">–</dd></div>
+      <div><dt>Where</dt><dd id="f-where">–</dd></div>
+      <div class="wide"><dt>Card history</dt><dd id="f-history">–</dd></div>
+    </dl>
+
+    <details id="edit">
+      <summary>Change the payment</summary>
+      <div class="edit-grid">
+        <label>Amount (USD)
+          <input id="e-amount" inputmode="decimal" autocomplete="off" pattern="[0-9]+(\.[0-9]{1,2})?">
+        </label>
+        <label>Hour
+          <select id="e-hour"></select>
+        </label>
+        <label>Where
+          <select id="e-where">
+            <option value="near">Near home</option>
+            <option value="region">About 200 km away</option>
+            <option value="far">Other side of the country</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Changes are decided again as you edit.</p>
+    </details>
+
+    <button id="decide" class="primary" type="button">Decide</button>
+
+    <div id="result" class="result" aria-live="polite" hidden>
+      <div class="verdict-row">
+        <p id="verdict" class="verdict"></p>
+        <p class="tag" id="live-tag">Live response</p>
+      </div>
+      <p id="score-line" class="muted"></p>
+      <h2 class="small-h">Why</h2>
+      <ol id="reasons" class="reasons"></ol>
+      <p id="timing" class="muted"></p>
+      <p id="decision-id" class="tiny"></p>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="story-title">
+    <h2 id="story-title">Start here</h2>
+    <ol class="steps">
+      <li><button type="button" class="step" data-scenario="weekly-groceries"><span class="n">1</span>A normal payment is approved</button></li>
+      <li><button type="button" class="step" data-scenario="late-night-online"><span class="n">2</span>Late at night, an unusual amount goes to review</button></li>
+      <li><button type="button" class="step" disabled aria-describedby="soon"><span class="n">3</span>The customer writes “I didn’t make this”</button>
+        <span id="soon" class="tiny">Coming next: text decisions and a review assistant.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="all-title">
+    <h2 id="all-title">Try another payment</h2>
+    <p class="muted">20 synthetic scenarios. Nothing here is a real person or card.</p>
+    <ul id="scenarios" class="scenarios"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="line-title">
+    <h2 id="line-title">Where should the line be?</h2>
+    <p class="muted">Flag every payment whose fraud score is at or above a cut-off. Move it and see the cost on the other side.</p>
+    <label for="cutoff" class="slider-label">Cut-off: <output id="cutoff-out">–</output></label>
+    <input id="cutoff" type="range" min="0" max="0" step="1">
+    <dl class="tradeoff">
+      <div><dt>Fraud caught</dt><dd id="t-caught">–</dd></div>
+      <div><dt>Good payments stopped</dt><dd id="t-stopped">–</dd></div>
+    </dl>
+    <p id="t-policy" class="tiny"></p>
+    <p class="tiny">Measured on <span id="t-source">held-out test payments</span>, simulated data. The live service uses two cut-offs (review and decline) chosen by assumed costs; see <a href="#how">how</a>.</p>
+  </section>
+
+  <section id="how" class="card prose" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol>
+      <li><strong>Features.</strong> From the payment and the card’s earlier payments: amount, hour, merchant type, distance from home, spending in the last hour and day, and how this amount compares to the card’s normal. Computed in Rust; checked against the Python training code on 937 real rows (largest relative difference 2.2e-16).</li>
+      <li><strong>Hard rules first.</strong> A blocked card is declined whatever the model says.</li>
+      <li><strong>Fraud model.</strong> LightGBM, exported to ONNX and run inside the Rust service. Rust and Python scores agree within 1.8e-7 on 1,000 test rows.</li>
+      <li><strong>Thresholds.</strong> Two cut-offs (review, decline) chosen on validation data to minimise expected cost: a missed fraud costs its amount plus a $15 fee, a review $3, a wrongly declined customer $5 plus 3% of the amount. These costs are assumptions.</li>
+      <li><strong>Reasons.</strong> Each group of features is set to a typical value in turn; the groups that lower the score most are shown. This is an approximation.</li>
+      <li><strong>Timing.</strong> “Decided in” is measured on the server from the parsed request to the decision (features, model, reasons, rules). It excludes the network and the database write.</li>
+      <li><strong>Record.</strong> Every decision is written once to an append-only log. Sending the same request with the same Idempotency-Key returns the same decision.</li>
+    </ol>
+    <p>An LLM never makes the payment decision. Thresholds and the final action live in code.</p>
+  </section>
+
+  <section id="limits" class="card prose" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limits</h2>
+    <ul>
+      <li><strong>Simulated data.</strong> Trained on the Sparkov simulator (CC0), not real card payments. Its fraud follows the simulator’s patterns, so scores are far cleaner than real life.</li>
+      <li><strong>The model leans on amount, merchant type and hour.</strong> Shuffling the amount alone drops PR-AUC from 0.97 to 0.07. Night-time and large amounts dominate; travel is almost never flagged. That is the simulator, not a law of fraud.</li>
+      <li><strong>Reasons are approximate.</strong> They show which inputs moved the score, not a causal explanation.</li>
+      <li><strong>Scenarios are synthetic</strong> and were written to land in each band under the current model; a test fails if a new model moves one.</li>
+      <li><strong>Costs are assumptions</strong>, so the thresholds are too.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Verdict · payment decisions in Rust · <a href="#limits">limits</a></p>
+</footer>
+</body>
+</html>
