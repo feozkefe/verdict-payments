@@ -1,0 +1,50 @@
+{
+  "model_version": "lgbm-001",
+  "input_name": "features",
+  "features": [
+    "log_amt",
+    "hour",
+    "is_night",
+    "day_of_week",
+    "age_years",
+    "log_city_pop",
+    "distance_km",
+    "txn_count_1h",
+    "amt_sum_1h",
+    "txn_count_24h",
+    "amt_sum_24h",
+    "amt_to_card_mean",
+    "log_seconds_since_prev",
+    "cat_entertainment",
+    "cat_food_dining",
+    "cat_gas_transport",
+    "cat_grocery_net",
+    "cat_grocery_pos",
+    "cat_health_fitness",
+    "cat_home",
+    "cat_kids_pets",
+    "cat_misc_net",
+    "cat_misc_pos",
+    "cat_personal_care",
+    "cat_shopping_net",
+    "cat_shopping_pos",
+    "cat_travel"
+  ],
+  "trees": 646,
+  "train_rows": 1070966,
+  "val_rows": 225709,
+  "test": {
+    "pr_auc": 0.9720260808312138,
+    "brier": 0.00042985266190953553,
+    "recall_at_fpr_0.1%": 0.9636363636363636,
+    "recall_at_fpr_1%": 0.9916083916083916
+  },
+  "onnx_vs_lightgbm_max_abs_diff": 3.9635595638909393e-07,
+  "lightgbm": "4.6.0",
+  "onnxmltools": "1.14.0",
+  "onnxruntime": "1.31.1",
+  "split": {
+    "val_start": "2020-03-21",
+    "test_start": "2020-06-21 12:14:00"
+  }
+}

@@ -55,7 +55,7 @@ Reproduce:
 ```bash
 python -m venv .venv && .venv/bin/pip install onnxruntime==1.31.1 scikit-learn skl2onnx numpy
 .venv/bin/python -I bench/runtime-probe/make_fixture.py /tmp/fixture
-cargo run --release -p runtime-probe -- \
+cargo run --release --manifest-path bench/runtime-probe/Cargo.toml -- \
   .venv/lib/python3.*/site-packages/onnxruntime/capi/libonnxruntime.so.1.31.1 \
   /tmp/fixture/gbdt.onnx /tmp/fixture/reference.json
 ```

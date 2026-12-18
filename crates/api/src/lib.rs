@@ -1,5 +1,7 @@
 //! HTTP layer: routing, request limits and wiring to the decision engine.
 
+pub mod model;
+
 use axum::{Json, Router, routing::get};
 use serde::Serialize;
 

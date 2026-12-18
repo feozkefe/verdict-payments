@@ -9,3 +9,5 @@
 !bench/runtime-probe/fixtures/*.onnx
 __pycache__/
 .venv/
+!models/*.onnx
+target/

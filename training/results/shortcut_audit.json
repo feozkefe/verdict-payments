@@ -1,0 +1,85 @@
+{
+  "step1_prefix": {
+    "rows_with_prefix_share": 1.0,
+    "fraud_rate_with_prefix": 0.005210014716091717,
+    "fraud_rate_without_prefix": null
+  },
+  "step2_merchant_name": {
+    "without_merchant": {
+      "pr_auc": 0.9720263928157447,
+      "brier": 0.00042985267014753105,
+      "recall_at_fpr_0.1%": 0.9636363636363636,
+      "recall_at_fpr_1%": 0.9916083916083916,
+      "trees": 646
+    },
+    "with_raw_merchant": {
+      "pr_auc": 0.9607924614698666,
+      "brier": 0.0005139559563611792,
+      "recall_at_fpr_0.1%": 0.951048951048951,
+      "recall_at_fpr_1%": 0.9832167832167832,
+      "trees": 935
+    }
+  },
+  "step3_permutation": {
+    "baseline_pr_auc": 0.9720263928157447,
+    "n_repeats": 3,
+    "features": {
+      "log_amt": {
+        "pr_auc_drop_mean": 0.8978910828452064,
+        "pr_auc_drop_std": 0.002258020126265767
+      },
+      "category (one-hot group)": {
+        "pr_auc_drop_mean": 0.6010029465754253,
+        "pr_auc_drop_std": 0.006102378214819312
+      },
+      "amt_sum_24h": {
+        "pr_auc_drop_mean": 0.17608941828725475,
+        "pr_auc_drop_std": 0.004402848309738013
+      },
+      "hour": {
+        "pr_auc_drop_mean": 0.08498100473025365,
+        "pr_auc_drop_std": 0.003091008476656133
+      },
+      "age_years": {
+        "pr_auc_drop_mean": 0.06273250557717724,
+        "pr_auc_drop_std": 0.0007891615962484846
+      },
+      "txn_count_24h": {
+        "pr_auc_drop_mean": 0.04082500087716926,
+        "pr_auc_drop_std": 0.0028318950563278357
+      },
+      "is_night": {
+        "pr_auc_drop_mean": 0.02495434386463624,
+        "pr_auc_drop_std": 0.0006573555907745933
+      },
+      "amt_to_card_mean": {
+        "pr_auc_drop_mean": 0.023675449580128866,
+        "pr_auc_drop_std": 0.001060443243689788
+      },
+      "log_seconds_since_prev": {
+        "pr_auc_drop_mean": 0.018996296526714973,
+        "pr_auc_drop_std": 0.0007234750165629099
+      },
+      "log_city_pop": {
+        "pr_auc_drop_mean": 0.008063678797033883,
+        "pr_auc_drop_std": 0.00012004106601370959
+      },
+      "amt_sum_1h": {
+        "pr_auc_drop_mean": 0.003862149929068711,
+        "pr_auc_drop_std": 0.0005266446552469878
+      },
+      "txn_count_1h": {
+        "pr_auc_drop_mean": 0.00036697808747484145,
+        "pr_auc_drop_std": 1.9567612058431265e-05
+      },
+      "day_of_week": {
+        "pr_auc_drop_mean": 0.000193316274964217,
+        "pr_auc_drop_std": 0.0001444921644938925
+      },
+      "distance_km": {
+        "pr_auc_drop_mean": -4.122817456057396e-05,
+        "pr_auc_drop_std": 0.00014402676718038696
+      }
+    }
+  }
+}

@@ -1,16 +1,18 @@
+[workspace]
+
 [package]
 name = "runtime-probe"
 version = "0.1.0"
-edition.workspace = true
-license.workspace = true
-publish.workspace = true
+edition = "2024"
+license = "MIT"
+publish = false
 
 [dependencies]
 ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic", "api-31"] }
 ndarray = "0.17"
 fastembed = { version = "=8.0.0", default-features = false, features = ["ort-load-dynamic"] }
-serde.workspace = true
-serde_json.workspace = true
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 
-[lints]
-workspace = true
+[lints.rust]
+unsafe_code = "forbid"
