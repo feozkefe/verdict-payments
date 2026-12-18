@@ -5,6 +5,7 @@ pub mod model;
 pub mod policy;
 pub mod scorer;
 pub mod store;
+pub mod web;
 
 use std::sync::Arc;
 
@@ -77,5 +78,6 @@ pub fn router(state: AppState) -> Router {
         .route("/health", get(health))
         .route("/v1/decisions", post(decisions::create_decision))
         .layer(DefaultBodyLimit::max(MAX_BODY_BYTES))
+        .merge(web::routes())
         .with_state(state)
 }

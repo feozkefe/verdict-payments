@@ -7,6 +7,8 @@ WORKDIR /app
 # The image pins the toolchain; rust-toolchain.toml is for local and CI use.
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
+# The demo page is compiled into the binary (include_str!).
+COPY web ./web
 # ort downloads a static ONNX Runtime build at compile time (cdn.pyke.io);
 # the binary needs no separate libonnxruntime.so.
 RUN cargo build --release --locked -p verdict-api

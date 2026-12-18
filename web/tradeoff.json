@@ -1,0 +1,324 @@
+{
+ "model_version": "lgbm-001",
+ "policy_version": "thresholds-001",
+ "review_at": 0.009261187281287938,
+ "decline_at": 0.9400000000000001,
+ "source": "test period 2020-06-21 to 2020-12-31, 555,719 payments",
+ "points": [
+  {
+   "threshold": 0.0001,
+   "fraud_caught": 0.9967365967365968,
+   "good_stopped_per_10k": 334.3365114691081
+  },
+  {
+   "threshold": 0.000117,
+   "fraud_caught": 0.9967365967365968,
+   "good_stopped_per_10k": 301.11602062235585
+  },
+  {
+   "threshold": 0.000136,
+   "fraud_caught": 0.9967365967365968,
+   "good_stopped_per_10k": 272.89937749966583
+  },
+  {
+   "threshold": 0.000158,
+   "fraud_caught": 0.9958041958041958,
+   "good_stopped_per_10k": 247.51885023501828
+  },
+  {
+   "threshold": 0.000185,
+   "fraud_caught": 0.9958041958041958,
+   "good_stopped_per_10k": 223.6918641410182
+  },
+  {
+   "threshold": 0.000215,
+   "fraud_caught": 0.9958041958041958,
+   "good_stopped_per_10k": 202.3577696929408
+  },
+  {
+   "threshold": 0.000251,
+   "fraud_caught": 0.9958041958041958,
+   "good_stopped_per_10k": 183.06495608536528
+  },
+  {
+   "threshold": 0.000293,
+   "fraud_caught": 0.9953379953379954,
+   "good_stopped_per_10k": 166.4637428780976
+  },
+  {
+   "threshold": 0.000341,
+   "fraud_caught": 0.9948717948717949,
+   "good_stopped_per_10k": 152.1386481301506
+  },
+  {
+   "threshold": 0.000398,
+   "fraud_caught": 0.9934731934731935,
+   "good_stopped_per_10k": 138.40967964535906
+  },
+  {
+   "threshold": 0.000464,
+   "fraud_caught": 0.992074592074592,
+   "good_stopped_per_10k": 126.10780130569717
+  },
+  {
+   "threshold": 0.000541,
+   "fraud_caught": 0.9916083916083916,
+   "good_stopped_per_10k": 114.65495128022631
+  },
+  {
+   "threshold": 0.000631,
+   "fraud_caught": 0.9916083916083916,
+   "good_stopped_per_10k": 104.213709458898
+  },
+  {
+   "threshold": 0.000736,
+   "fraud_caught": 0.9906759906759907,
+   "good_stopped_per_10k": 94.69375368062806
+  },
+  {
+   "threshold": 0.000858,
+   "fraud_caught": 0.9906759906759907,
+   "good_stopped_per_10k": 85.84218189438087
+  },
+  {
+   "threshold": 0.001,
+   "fraud_caught": 0.9906759906759907,
+   "good_stopped_per_10k": 77.82157399010792
+  },
+  {
+   "threshold": 0.001166,
+   "fraud_caught": 0.9897435897435898,
+   "good_stopped_per_10k": 71.15579850209728
+  },
+  {
+   "threshold": 0.001359,
+   "fraud_caught": 0.9888111888111888,
+   "good_stopped_per_10k": 65.03195598059158
+  },
+  {
+   "threshold": 0.001585,
+   "fraud_caught": 0.9869463869463869,
+   "good_stopped_per_10k": 58.79972686578488
+  },
+  {
+   "threshold": 0.001848,
+   "fraud_caught": 0.9869463869463869,
+   "good_stopped_per_10k": 53.7958791417227
+  },
+  {
+   "threshold": 0.002154,
+   "fraud_caught": 0.9855477855477855,
+   "good_stopped_per_10k": 49.15332006199713
+  },
+  {
+   "threshold": 0.002512,
+   "fraud_caught": 0.9846153846153847,
+   "good_stopped_per_10k": 44.94430735547551
+  },
+  {
+   "threshold": 0.002929,
+   "fraud_caught": 0.9818181818181818,
+   "good_stopped_per_10k": 40.42819930126777
+  },
+  {
+   "threshold": 0.003415,
+   "fraud_caught": 0.9813519813519813,
+   "good_stopped_per_10k": 36.797248425684735
+  },
+  {
+   "threshold": 0.003981,
+   "fraud_caught": 0.9804195804195804,
+   "good_stopped_per_10k": 33.90693927099178
+  },
+  {
+   "threshold": 0.004642,
+   "fraud_caught": 0.9794871794871794,
+   "good_stopped_per_10k": 30.890179090780997
+  },
+  {
+   "threshold": 0.005412,
+   "fraud_caught": 0.9780885780885781,
+   "good_stopped_per_10k": 27.8011611817029
+  },
+  {
+   "threshold": 0.00631,
+   "fraud_caught": 0.9762237762237762,
+   "good_stopped_per_10k": 25.434720561298036
+  },
+  {
+   "threshold": 0.007356,
+   "fraud_caught": 0.9752913752913753,
+   "good_stopped_per_10k": 23.230859830844658
+  },
+  {
+   "threshold": 0.008577,
+   "fraud_caught": 0.9734265734265735,
+   "good_stopped_per_10k": 21.117321261475432
+  },
+  {
+   "threshold": 0.009261187281287938,
+   "fraud_caught": 0.9734265734265735,
+   "good_stopped_per_10k": 20.159906353983384
+  },
+  {
+   "threshold": 0.01,
+   "fraud_caught": 0.9724941724941725,
+   "good_stopped_per_10k": 19.365071336442824
+  },
+  {
+   "threshold": 0.011659,
+   "fraud_caught": 0.9724941724941725,
+   "good_stopped_per_10k": 17.956045623530006
+  },
+  {
+   "threshold": 0.013594,
+   "fraud_caught": 0.9710955710955711,
+   "good_stopped_per_10k": 16.2037956984974
+  },
+  {
+   "threshold": 0.015849,
+   "fraud_caught": 0.9706293706293706,
+   "good_stopped_per_10k": 14.758641121150921
+  },
+  {
+   "threshold": 0.018478,
+   "fraud_caught": 0.9692307692307692,
+   "good_stopped_per_10k": 13.476066433755921
+  },
+  {
+   "threshold": 0.021544,
+   "fraud_caught": 0.9682983682983684,
+   "good_stopped_per_10k": 12.428329365179723
+  },
+  {
+   "threshold": 0.025119,
+   "fraud_caught": 0.965967365967366,
+   "good_stopped_per_10k": 11.308334567736201
+  },
+  {
+   "threshold": 0.029286,
+   "fraud_caught": 0.9636363636363636,
+   "good_stopped_per_10k": 10.296726363593667
+  },
+  {
+   "threshold": 0.034145,
+   "fraud_caught": 0.9627039627039627,
+   "good_stopped_per_10k": 9.321247023884792
+  },
+  {
+   "threshold": 0.039811,
+   "fraud_caught": 0.9594405594405594,
+   "good_stopped_per_10k": 8.490283141910567
+  },
+  {
+   "threshold": 0.046416,
+   "fraud_caught": 0.958041958041958,
+   "good_stopped_per_10k": 7.876092446538313
+  },
+  {
+   "threshold": 0.054117,
+   "fraud_caught": 0.958041958041958,
+   "good_stopped_per_10k": 7.316095047816552
+  },
+  {
+   "threshold": 0.063096,
+   "fraud_caught": 0.9571095571095571,
+   "good_stopped_per_10k": 6.575453326926481
+  },
+  {
+   "threshold": 0.073564,
+   "fraud_caught": 0.9538461538461539,
+   "good_stopped_per_10k": 5.852876038253242
+  },
+  {
+   "threshold": 0.08577,
+   "fraud_caught": 0.9505827505827505,
+   "good_stopped_per_10k": 5.527716258350284
+  },
+  {
+   "threshold": 0.1,
+   "fraud_caught": 0.9473193473193473,
+   "good_stopped_per_10k": 5.148363181796833
+  },
+  {
+   "threshold": 0.116591,
+   "fraud_caught": 0.9421911421911422,
+   "good_stopped_per_10k": 4.678687944159227
+  },
+  {
+   "threshold": 0.135936,
+   "fraud_caught": 0.938927738927739,
+   "good_stopped_per_10k": 4.100626113220636
+  },
+  {
+   "threshold": 0.158489,
+   "fraud_caught": 0.9351981351981352,
+   "good_stopped_per_10k": 3.6128864433661985
+  },
+  {
+   "threshold": 0.184785,
+   "fraud_caught": 0.931934731934732,
+   "good_stopped_per_10k": 3.305791095680072
+  },
+  {
+   "threshold": 0.215443,
+   "fraud_caught": 0.9272727272727272,
+   "good_stopped_per_10k": 2.8903091546929587
+  },
+  {
+   "threshold": 0.251189,
+   "fraud_caught": 0.9230769230769231,
+   "good_stopped_per_10k": 2.510956078139508
+  },
+  {
+   "threshold": 0.292864,
+   "fraud_caught": 0.9198135198135198,
+   "good_stopped_per_10k": 2.312247323754367
+  },
+  {
+   "threshold": 0.341455,
+   "fraud_caught": 0.9156177156177157,
+   "good_stopped_per_10k": 1.9509586794177471
+  },
+  {
+   "threshold": 0.398107,
+   "fraud_caught": 0.9114219114219114,
+   "good_stopped_per_10k": 1.7883787894662682
+  },
+  {
+   "threshold": 0.464159,
+   "fraud_caught": 0.9048951048951049,
+   "good_stopped_per_10k": 1.6619277639484513
+  },
+  {
+   "threshold": 0.54117,
+   "fraud_caught": 0.8927738927738927,
+   "good_stopped_per_10k": 1.3728968484791555
+  },
+  {
+   "threshold": 0.630957,
+   "fraud_caught": 0.882051282051282,
+   "good_stopped_per_10k": 1.0658015007930286
+  },
+  {
+   "threshold": 0.735642,
+   "fraud_caught": 0.8694638694638694,
+   "good_stopped_per_10k": 0.8309638819742257
+  },
+  {
+   "threshold": 0.857696,
+   "fraud_caught": 0.8377622377622378,
+   "good_stopped_per_10k": 0.5058041020712678
+  },
+  {
+   "threshold": 0.9400000000000001,
+   "fraud_caught": 0.7986013986013986,
+   "good_stopped_per_10k": 0.2890309154692959
+  },
+  {
+   "threshold": 1.0,
+   "fraud_caught": 0.0,
+   "good_stopped_per_10k": 0.0
+  }
+ ]
+}

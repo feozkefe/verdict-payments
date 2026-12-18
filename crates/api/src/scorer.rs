@@ -2,7 +2,8 @@
 //!
 //! Reasons are approximate (plan, section 4): each feature group is replaced
 //! by its typical training value, one group at a time, and the drop in score
-//! is measured. Groups whose replacement lowers the score are reasons, the
+//! is measured. A group is a reason when its replacement lowers the score by
+//! at least `MIN_DROP` and its label is true of the payment (`Direction`);
 //! largest drop first. All variants run in one model call.
 
 use std::path::Path;
@@ -13,23 +14,62 @@ use verdict_core::types::ReasonCode;
 
 use crate::model::{FraudModel, ModelError};
 
-/// Feature indices (see `FEATURE_NAMES`) behind each reason code.
-/// `day_of_week` and `log_city_pop` have no code: neither is something an
-/// analyst could act on.
-const GROUPS: [(ReasonCode, &[usize]); 10] = [
-    (ReasonCode::AmountHigh, &[0]),
-    (ReasonCode::NightTime, &[1, 2]),
-    (ReasonCode::CustomerAge, &[4]),
-    (ReasonCode::FarFromHome, &[6]),
-    (ReasonCode::HighVelocity1h, &[7, 8]),
-    (ReasonCode::HighVelocity24h, &[9]),
-    (ReasonCode::HighSpend24h, &[10]),
-    (ReasonCode::AmountAboveCustomerNorm, &[11]),
-    (ReasonCode::RapidRepeat, &[12]),
+/// Score drops below this are noise, not reasons (0.1 percentage points).
+const MIN_DROP: f32 = 0.001;
+
+/// When a reason code may be shown: its label must describe the payment.
+/// "Very soon after the previous payment" is wrong for a long gap, even if a
+/// long gap is what moved the score.
+#[derive(Clone, Copy)]
+enum Direction {
+    /// The feature at this index is above its typical value.
+    Higher(usize),
+    /// The feature at this index is below its typical value.
+    Lower(usize),
+    /// The 0/1 feature at this index is set.
+    Set(usize),
+    /// Any of the features at these indices is above typical.
+    AnyHigher(&'static [usize]),
+    /// The label is neutral ("age pattern", "merchant type").
+    Any,
+}
+
+impl Direction {
+    fn holds(self, f: &[f32; N_FEATURES], typical: &[f32; N_FEATURES]) -> bool {
+        match self {
+            Direction::Higher(i) => f[i] > typical[i],
+            Direction::Lower(i) => f[i] < typical[i],
+            Direction::Set(i) => f[i] == 1.0,
+            Direction::AnyHigher(idx) => idx.iter().any(|&i| f[i] > typical[i]),
+            Direction::Any => true,
+        }
+    }
+}
+
+const CATEGORY_INDICES: &[usize] = &[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+
+/// Feature indices (see `FEATURE_NAMES`) behind each reason code, and when
+/// the code's label is true. `day_of_week` and `log_city_pop` have no code:
+/// neither is something an analyst could act on.
+const GROUPS: [(ReasonCode, &[usize], Direction); 10] = [
+    (ReasonCode::AmountHigh, &[0], Direction::Higher(0)),
+    (ReasonCode::NightTime, &[1, 2], Direction::Set(2)),
+    (ReasonCode::CustomerAge, &[4], Direction::Any),
+    (ReasonCode::FarFromHome, &[6], Direction::Higher(6)),
     (
-        ReasonCode::RiskyCategory,
-        &[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+        ReasonCode::HighVelocity1h,
+        &[7, 8],
+        Direction::AnyHigher(&[7, 8]),
     ),
+    (ReasonCode::HighVelocity24h, &[9], Direction::Higher(9)),
+    (ReasonCode::HighSpend24h, &[10], Direction::Higher(10)),
+    (
+        ReasonCode::AmountAboveCustomerNorm,
+        &[11],
+        Direction::Higher(11),
+    ),
+    (ReasonCode::RapidRepeat, &[12], Direction::Lower(12)),
+    (ReasonCode::RiskyCategory, CATEGORY_INDICES, Direction::Any),
 ];
 
 #[derive(Deserialize)]
@@ -87,7 +127,7 @@ impl Scorer {
     ) -> Result<(f32, Vec<ReasonCode>), ModelError> {
         let mut rows = Vec::with_capacity(GROUPS.len() + 1);
         rows.push(*features);
-        for (_, idx) in GROUPS {
+        for (_, idx, _) in GROUPS {
             let mut r = *features;
             for &i in idx {
                 r[i] = self.typical[i];
@@ -99,8 +139,9 @@ impl Scorer {
         let mut drops: Vec<(ReasonCode, f32)> = GROUPS
             .iter()
             .zip(&scores[1..])
-            .map(|((code, _), s)| (*code, base - s))
-            .filter(|(_, d)| *d > 0.0)
+            .filter(|((_, _, dir), _)| dir.holds(features, &self.typical))
+            .map(|((code, _, _), s)| (*code, base - s))
+            .filter(|(_, d)| *d >= MIN_DROP)
             .collect();
         // Stable sort: equal drops keep the GROUPS order, so output is deterministic.
         drops.sort_by(|a, b| b.1.total_cmp(&a.1));
