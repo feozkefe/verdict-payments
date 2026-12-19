@@ -5,3 +5,4 @@ training
 docs
 data
 bench
+!bench/fastapi

@@ -1,0 +1,148 @@
+{
+  "weekly-groceries": {
+    "verdict": "APPROVE",
+    "score": 3.5762786865234375e-07,
+    "reasons": []
+  },
+  "gas-morning": {
+    "verdict": "APPROVE",
+    "score": 4.76837158203125e-07,
+    "reasons": []
+  },
+  "dinner-out": {
+    "verdict": "APPROVE",
+    "score": 1.7881393432617188e-06,
+    "reasons": []
+  },
+  "pharmacy": {
+    "verdict": "APPROVE",
+    "score": 2.6226043701171875e-05,
+    "reasons": []
+  },
+  "hardware-store": {
+    "verdict": "APPROVE",
+    "score": 8.344650268554688e-07,
+    "reasons": []
+  },
+  "toy-shop": {
+    "verdict": "APPROVE",
+    "score": 1.0728836059570312e-06,
+    "reasons": []
+  },
+  "haircut": {
+    "verdict": "APPROVE",
+    "score": 1.430511474609375e-06,
+    "reasons": []
+  },
+  "cinema": {
+    "verdict": "APPROVE",
+    "score": 7.152557373046875e-07,
+    "reasons": []
+  },
+  "late-night-online": {
+    "verdict": "REVIEW",
+    "score": 0.1582179069519043,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "RISKY_CATEGORY"
+    ]
+  },
+  "new-card-online": {
+    "verdict": "REVIEW",
+    "score": 0.23511385917663574,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "AMOUNT_ABOVE_CUSTOMER_NORM"
+    ]
+  },
+  "late-groceries-large": {
+    "verdict": "REVIEW",
+    "score": 0.3456873893737793,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "RISKY_CATEGORY"
+    ]
+  },
+  "far-from-home": {
+    "verdict": "REVIEW",
+    "score": 0.7951127290725708,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "RISKY_CATEGORY"
+    ]
+  },
+  "vet-2am": {
+    "verdict": "REVIEW",
+    "score": 0.6563482284545898,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "AMOUNT_ABOVE_CUSTOMER_NORM"
+    ]
+  },
+  "busy-day": {
+    "verdict": "REVIEW",
+    "score": 0.10071134567260742,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "RISKY_CATEGORY"
+    ]
+  },
+  "night-burst": {
+    "verdict": "DECLINE",
+    "score": 0.9943819642066956,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "HIGH_SPEND_24H",
+      "NIGHT_TIME"
+    ]
+  },
+  "after-midnight-online": {
+    "verdict": "DECLINE",
+    "score": 0.9785730242729187,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "RISKY_CATEGORY"
+    ]
+  },
+  "grocery-2am": {
+    "verdict": "DECLINE",
+    "score": 0.99888676404953,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "RISKY_CATEGORY",
+      "NIGHT_TIME"
+    ]
+  },
+  "tickets-2am": {
+    "verdict": "DECLINE",
+    "score": 0.9827013611793518,
+    "reasons": [
+      "AMOUNT_HIGH",
+      "NIGHT_TIME",
+      "RISKY_CATEGORY"
+    ]
+  },
+  "card-testing": {
+    "verdict": "DECLINE",
+    "score": 0.9635560512542725,
+    "reasons": [
+      "NIGHT_TIME",
+      "AMOUNT_HIGH",
+      "AMOUNT_ABOVE_CUSTOMER_NORM"
+    ]
+  },
+  "blocked-card": {
+    "verdict": "DECLINE",
+    "score": 4.76837158203125e-07,
+    "reasons": [
+      "BLOCKED_CARD"
+    ]
+  }
+}

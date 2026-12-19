@@ -63,6 +63,23 @@ jobs:
       - name: pytest
         run: python -m pytest -q training
 
+  bench:
+    # The FastAPI twin must keep matching the Rust service's decisions,
+    # or the speed comparison is meaningless.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: bench/fastapi/requirements.txt
+      - name: Install benchmark service dependencies
+        run: pip install -r bench/fastapi/requirements.txt pytest==8.4.2 httpx==0.29.0
+      - name: pytest
+        working-directory: bench/fastapi
+        run: python -m pytest -q tests
+
   docker:
     runs-on: ubuntu-24.04
     steps:
@@ -77,4 +94,15 @@ jobs:
             sleep 1
           done
           docker logs api
+          exit 1
+      - name: Build benchmark twin image
+        run: docker build -f bench/fastapi/Dockerfile -t verdict-bench-py:ci .
+      - name: Smoke test benchmark twin /health
+        run: |
+          docker run -d --name bench -p 8081:8080 verdict-bench-py:ci
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:8081/health && exit 0
+            sleep 1
+          done
+          docker logs bench
           exit 1

@@ -11,3 +11,4 @@ __pycache__/
 .venv/
 !models/*.onnx
 target/
+bench/results/payload.json

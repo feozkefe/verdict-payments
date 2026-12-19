@@ -1,0 +1,226 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 4,
+    "memory_gib": 15.7,
+    "kernel": "6.18.44-fc-v2836"
+  },
+  "services": [
+    {
+      "name": "rust",
+      "cpus": 1,
+      "connections": 32,
+      "seconds": 20,
+      "payload": "weekly-groceries",
+      "warm_rss_mib": 49.6,
+      "runs": [
+        {
+          "target_rps": 100,
+          "requests_per_second": 100.2,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 0.509,
+          "p95_ms": 0.814,
+          "p99_ms": 1.341,
+          "server_cpus_busy": 0.04,
+          "peak_rss_mib": 49.7
+        },
+        {
+          "target_rps": 400,
+          "requests_per_second": 400.1,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 0.386,
+          "p95_ms": 0.621,
+          "p99_ms": 1.036,
+          "server_cpus_busy": 0.13,
+          "peak_rss_mib": 49.7
+        },
+        {
+          "target_rps": 1600,
+          "requests_per_second": 1599.8,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 0.518,
+          "p95_ms": 1.205,
+          "p99_ms": 2.293,
+          "server_cpus_busy": 0.44,
+          "peak_rss_mib": 49.7
+        },
+        {
+          "target_rps": null,
+          "requests_per_second": 5297.9,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 6.34,
+          "p95_ms": 6.924,
+          "p99_ms": 8.219,
+          "server_cpus_busy": 1.0,
+          "peak_rss_mib": 49.7
+        }
+      ]
+    },
+    {
+      "name": "fastapi",
+      "cpus": 1,
+      "connections": 32,
+      "seconds": 20,
+      "payload": "weekly-groceries",
+      "warm_rss_mib": 109.9,
+      "runs": [
+        {
+          "target_rps": 100,
+          "requests_per_second": 100.0,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 1.483,
+          "p95_ms": 2.071,
+          "p99_ms": 2.675,
+          "server_cpus_busy": 0.14,
+          "peak_rss_mib": 109.9
+        },
+        {
+          "target_rps": 400,
+          "requests_per_second": 400.1,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 1.186,
+          "p95_ms": 1.97,
+          "p99_ms": 3.318,
+          "server_cpus_busy": 0.45,
+          "peak_rss_mib": 109.3
+        },
+        {
+          "target_rps": 1600,
+          "requests_per_second": 1474.3,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 650.628,
+          "p95_ms": 1420.787,
+          "p99_ms": 1548.136,
+          "server_cpus_busy": 0.99,
+          "peak_rss_mib": 110.3
+        },
+        {
+          "target_rps": null,
+          "requests_per_second": 1407.0,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 21.771,
+          "p95_ms": 31.432,
+          "p99_ms": 60.637,
+          "server_cpus_busy": 1.0,
+          "peak_rss_mib": 110.3
+        }
+      ]
+    },
+    {
+      "name": "rust",
+      "cpus": 2,
+      "connections": 32,
+      "seconds": 20,
+      "payload": "weekly-groceries",
+      "warm_rss_mib": 49.9,
+      "runs": [
+        {
+          "target_rps": 100,
+          "requests_per_second": 100.1,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 0.665,
+          "p95_ms": 1.071,
+          "p99_ms": 1.752,
+          "server_cpus_busy": 0.06,
+          "peak_rss_mib": 50.1
+        },
+        {
+          "target_rps": 400,
+          "requests_per_second": 400.4,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 0.421,
+          "p95_ms": 0.723,
+          "p99_ms": 1.021,
+          "server_cpus_busy": 0.15,
+          "peak_rss_mib": 50.1
+        },
+        {
+          "target_rps": 1600,
+          "requests_per_second": 1600.0,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 0.559,
+          "p95_ms": 1.133,
+          "p99_ms": 1.729,
+          "server_cpus_busy": 0.56,
+          "peak_rss_mib": 50.1
+        },
+        {
+          "target_rps": null,
+          "requests_per_second": 6179.9,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 4.97,
+          "p95_ms": 7.995,
+          "p99_ms": 10.465,
+          "server_cpus_busy": 1.61,
+          "peak_rss_mib": 50.2
+        }
+      ]
+    },
+    {
+      "name": "fastapi",
+      "cpus": 2,
+      "connections": 32,
+      "seconds": 20,
+      "payload": "weekly-groceries",
+      "warm_rss_mib": 256.0,
+      "runs": [
+        {
+          "target_rps": 100,
+          "requests_per_second": 100.1,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 2.052,
+          "p95_ms": 2.784,
+          "p99_ms": 3.526,
+          "server_cpus_busy": 0.2,
+          "peak_rss_mib": 256.0
+        },
+        {
+          "target_rps": 400,
+          "requests_per_second": 400.1,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 1.278,
+          "p95_ms": 2.318,
+          "p99_ms": 3.563,
+          "server_cpus_busy": 0.49,
+          "peak_rss_mib": 255.5
+        },
+        {
+          "target_rps": 1600,
+          "requests_per_second": 1599.9,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 6.857,
+          "p95_ms": 36.371,
+          "p99_ms": 59.712,
+          "server_cpus_busy": 1.64,
+          "peak_rss_mib": 256.4
+        },
+        {
+          "target_rps": null,
+          "requests_per_second": 2739.7,
+          "success_rate": 1.0,
+          "non_200": 0,
+          "p50_ms": 11.093,
+          "p95_ms": 16.725,
+          "p99_ms": 40.308,
+          "server_cpus_busy": 1.99,
+          "peak_rss_mib": 256.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='240' viewBox='0 0 760 240' role='img' aria-label='Maximum throughput, same model and same work per request' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='16' y='26' font-size='16' font-weight='600' fill='#191919'>Maximum throughput, same model and same work per request</text>
+<text x='16' y='46' font-size='12' fill='#666666'>Requests per second, 32 connections, 20 s, server pinned to the CPUs shown. Higher is better.</text>
+<text x='638.4' y='26' font-size='12' fill='#191919'>Python (FastAPI)</text>
+<rect x='622.4' y='16' width='11' height='11' rx='2' fill='#f47230'/>
+<text x='535.8' y='26' font-size='12' fill='#191919'>Rust (axum)</text>
+<rect x='519.8' y='16' width='11' height='11' rx='2' fill='#257de0'/>
+<line x1='150.0' y1='58' x2='150.0' y2='166' stroke='#e6e6e6' stroke-width='1'/>
+<text x='150.0' y='182' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='250.0' y1='58' x2='250.0' y2='166' stroke='#e6e6e6' stroke-width='1'/>
+<text x='250.0' y='182' font-size='11' fill='#666666' text-anchor='middle'>2,000</text>
+<line x1='350.0' y1='58' x2='350.0' y2='166' stroke='#e6e6e6' stroke-width='1'/>
+<text x='350.0' y='182' font-size='11' fill='#666666' text-anchor='middle'>4,000</text>
+<line x1='450.0' y1='58' x2='450.0' y2='166' stroke='#e6e6e6' stroke-width='1'/>
+<text x='450.0' y='182' font-size='11' fill='#666666' text-anchor='middle'>6,000</text>
+<line x1='550.0' y1='58' x2='550.0' y2='166' stroke='#e6e6e6' stroke-width='1'/>
+<text x='550.0' y='182' font-size='11' fill='#666666' text-anchor='middle'>8,000</text>
+<text x='350.0' y='202' font-size='11' fill='#666666' text-anchor='middle'>requests per second</text>
+<text x='138' y='87.0' font-size='12' fill='#191919' text-anchor='end'>1 CPU</text>
+<path d='M150,64 H410.895 Q414.895,64 414.895,68.0 V78.0 Q414.895,82 410.895,82 H150 Z' fill='#257de0'/>
+<text x='420.895' y='77' font-size='12' fill='#191919'>5,298/s</text>
+<path d='M150,84 H216.35000000000002 Q220.35000000000002,84 220.35000000000002,88.0 V98.0 Q220.35000000000002,102 216.35000000000002,102 H150 Z' fill='#f47230'/>
+<text x='226.35000000000002' y='97' font-size='12' fill='#191919'>1,407/s</text>
+<text x='138' y='147.0' font-size='12' fill='#191919' text-anchor='end'>2 CPUs</text>
+<path d='M150,124 H454.995 Q458.995,124 458.995,128.0 V138.0 Q458.995,142 454.995,142 H150 Z' fill='#257de0'/>
+<text x='464.995' y='137' font-size='12' fill='#191919'>6,180/s  (load-generator bound)</text>
+<path d='M150,144 H282.985 Q286.985,144 286.985,148.0 V158.0 Q286.985,162 282.985,162 H150 Z' fill='#f47230'/>
+<text x='292.985' y='157' font-size='12' fill='#191919'>2,740/s</text>
+<line x1='150' y1='58' x2='150' y2='166' stroke='#666666' stroke-width='1'/>
+<text x='16' y='228' font-size='11' fill='#666666'>Intel(R) Xeon(R) Processor @ 2.30GHz, 4 logical CPUs, 15.7 GiB</text>
+</svg>
