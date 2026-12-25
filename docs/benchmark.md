@@ -102,9 +102,11 @@ PYTHON=.venv/bin/python OUT=bench/results/<machine>.json bench/load/local.sh
 python3 bench/load/chart.py bench/results/<machine>.json
 ```
 
-`local.sh` needs Linux (`taskset`, `/proc`). On macOS or Windows run the two
-Docker images instead (`Dockerfile`, `bench/fastapi/Dockerfile`) with the
-same `--cpus` limit, and point `run.py` at them.
+`local.sh` needs Linux (`taskset`, `/proc`). On Windows, run the same
+commands inside WSL2 (Ubuntu 24.04 needs `build-essential pkg-config git
+curl python3-venv`). On macOS, run the two Docker images (`Dockerfile`,
+`bench/fastapi/Dockerfile`) with the same `--cpus` limit and point `run.py`
+at them.
 
 If the Rust decision logic or reason codes change, re-record the fixture
 with `bench/load/record_rust.py` against the new Rust build.
