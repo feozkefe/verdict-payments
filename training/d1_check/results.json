@@ -1,0 +1,42 @@
+{
+  "model_q4 threads=1": {
+    "max_abs_diff": 0.4131,
+    "mean_abs_diff": 0.091,
+    "top_answer_changed": 10,
+    "of": 80,
+    "p50_ms_4_questions": 2230.8,
+    "p95_ms_4_questions": 2914.4,
+    "peak_rss_mib_process": 1835,
+    "rss_before_mib": 1835
+  },
+  "model_q4 threads=4": {
+    "max_abs_diff": 0.4131,
+    "mean_abs_diff": 0.091,
+    "top_answer_changed": 10,
+    "of": 80,
+    "p50_ms_4_questions": 731.7,
+    "p95_ms_4_questions": 900.4,
+    "peak_rss_mib_process": 1835,
+    "rss_before_mib": 1835
+  },
+  "model_quantized threads=1": {
+    "max_abs_diff": 0.1355,
+    "mean_abs_diff": 0.0224,
+    "top_answer_changed": 5,
+    "of": 80,
+    "p50_ms_4_questions": 3850.1,
+    "p95_ms_4_questions": 4684.5,
+    "peak_rss_mib_process": 1835,
+    "rss_before_mib": 1835
+  },
+  "model_quantized threads=4": {
+    "max_abs_diff": 0.1355,
+    "mean_abs_diff": 0.0224,
+    "top_answer_changed": 5,
+    "of": 80,
+    "p50_ms_4_questions": 1220.7,
+    "p95_ms_4_questions": 1392.7,
+    "peak_rss_mib_process": 1835,
+    "rss_before_mib": 1835
+  }
+}

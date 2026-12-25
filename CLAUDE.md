@@ -5,7 +5,7 @@ The full plan is in `docs/VERDICT_PLAN.md` (Turkish). Read the section for the c
 
 ## Current phase
 
-Phase 1 (fraud model + Rust decision service). Do not start work from a later phase.
+Phase 2 (text decision model: providers, background worker, 150-message eval). Do not start work from a later phase.
 
 ## Commands
 
