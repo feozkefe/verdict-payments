@@ -4,19 +4,71 @@ The plan (section 2) says the speed claim must be measured: the same ONNX
 model behind a small FastAPI service and behind the Rust service, on the same
 machine, with the same CPU limit and the same load test.
 
-**This run is from a cloud VM, not from the owner's machine.** The final
-numbers for the README and the Phase 1 gate will be measured again on the
-owner's machine with `bench/load/local.sh`, and this file updated.
 
-## Result (cloud VM, 2026-12-18)
+## Result: owner's laptop (2026-12-25)
+
+Hardware: Intel Core Ultra 5 225H (14 cores: 4 performance, 8 efficient,
+2 low-power efficient; no hyper-threading), 32 GB RAM, ASUS laptop on mains
+power, Windows 11, measured inside WSL2 (Linux 6.18, 15.2 GiB visible to
+WSL). The server is pinned to CPU 0 (or 0–1) with `taskset`; the load
+generator runs on the other 12 CPUs.
+
+![Maximum throughput](../bench/results/laptop-ultra5-225h-throughput.svg)
+
+![p95 latency at fixed rates](../bench/results/laptop-ultra5-225h-latency.svg)
+
+| Server | CPUs | Rate asked | Served/s | p50 ms | p95 ms | p99 ms | Server CPUs busy | Peak memory |
+|---|---|---|---|---|---|---|---|---|
+| Rust | 1 | 100/s | 100 | 0.70 | 1.11 | 1.25 | 0.04 | 49 MiB |
+| Python | 1 | 100/s | 100 | 1.38 | 1.86 | 2.34 | 0.11 | 113 MiB |
+| Rust | 1 | 400/s | 400 | 0.28 | **0.53** | 0.83 | 0.08 | 49 MiB |
+| Python | 1 | 400/s | 400 | 0.65 | **0.98** | 1.65 | 0.25 | 112 MiB |
+| Rust | 1 | 1,600/s | 1,600 | 0.33 | **0.71** | 1.02 | 0.30 | 49 MiB |
+| Python | 1 | 1,600/s | 1,600 | 1.25 | **5.43** | 16.2 | 0.86 | 113 MiB |
+| Rust | 1 | max | **9,857** | 3.28 | 4.12 | 5.64 | 1.03 | 49 MiB |
+| Python | 1 | max | **2,378** | 12.3 | 23.9 | 26.2 | 1.03 | 113 MiB |
+| Rust | 2 | 400/s | 400 | 0.28 | 0.50 | 0.86 | 0.09 | 49 MiB |
+| Python | 2 | 400/s | 400 | 0.76 | 1.20 | 1.67 | 0.29 | 260 MiB |
+| Rust | 2 | 1,600/s | 1,600 | 0.31 | 0.63 | 0.96 | 0.33 | 49 MiB |
+| Python | 2 | 1,600/s | 1,600 | 0.99 | 7.03 | 73.2 | 1.06 | 260 MiB |
+| Rust | 2 | max | 9,063¹ | 3.41 | 5.50 | 6.80 | 1.48 | 49 MiB |
+| Python | 2 | max | **3,656** | 7.74 | 15.1 | 25.4 | 2.06 | 261 MiB |
+
+Every response was 200. All numbers, including the 100/s rows for two CPUs,
+are in `bench/results/laptop-ultra5-225h.json`.
+
+¹ Not a clean measurement: the Rust server kept only 1.48 of its 2 CPUs
+busy, and served less than on one CPU. On this hybrid CPU the two pinned
+CPUs are probably not the same core type, and WSL2 does not say which is
+which. The 1-CPU rows are the comparison to quote.
+
+What this says, and only this:
+
+- **One CPU, full load:** Rust serves about 4.1× the requests per second
+  (9,857 vs 2,378).
+- **Local p95 (the Phase 1 gate):** 0.53 ms at 400 requests/s and 0.71 ms
+  at 1,600 requests/s, on one core, client-measured, decision path without
+  the decision log.
+- **CPU per decision:** at 1,600 requests/s Rust used 0.30 of a CPU and
+  Python 0.86, about 2.9× more. Python still kept up, but near its limit
+  its tail grew (p99 16 ms against Rust's 1.0 ms).
+- **Low load:** both are fast. At 100–400 requests/s Python's p95 is under
+  2 ms. For one shop's traffic either would do; the difference is cost per
+  decision and headroom, not user-visible speed.
+- **Memory:** Rust 49 MiB in total. Python 113 MiB per worker process (one
+  worker per CPU: 260 MiB for two).
+- **Where Python is not worse:** nowhere in this run. The ONNX call itself is
+  the same C++ library in both; the gap is everything around it (JSON,
+  validation, features, the web server).
+
+## Second machine: cloud VM (2026-12-18)
+
+The first run, before the laptop run. Same method; a server-class CPU
+with slower cores, so every number is lower, but the ratios agree.
 
 Hardware: Intel Xeon @ 2.30 GHz (x86_64), 4 logical CPUs, 15.7 GiB RAM,
 Linux 6.18. The server is pinned to CPU 0 (or 0–1) with `taskset`; the load
 generator runs on the other CPUs.
-
-![Maximum throughput](../bench/results/cloud-vm-throughput.svg)
-
-![p95 latency at fixed rates](../bench/results/cloud-vm-latency.svg)
 
 | Server | CPUs | Rate asked | Served/s | p50 ms | p95 ms | p99 ms | Server CPUs busy | Peak memory |
 |---|---|---|---|---|---|---|---|---|
@@ -39,21 +91,9 @@ Every response was 200. All numbers are in `bench/results/cloud-vm.json`.
 the 2 remaining CPUs, was the limit. Rust's real 2-CPU maximum is higher than
 this; the 1-CPU rows are the clean comparison.
 
-What this says, and only this:
-
-- **One CPU, full load:** Rust serves about 3.8× the requests per second
-  (5,298 vs 1,407).
-- **CPU per decision:** at 1,600 requests/s Rust used 0.44 of a CPU; Python
-  used the whole CPU and still fell behind, so its queue grew and p95 reached
-  1.4 s.
-- **Low load:** both are fast. At 100–400 requests/s p95 is 0.6–0.8 ms
-  for Rust and about 2 ms for Python. For one shop's traffic either would do;
-  the difference is cost per decision and headroom, not user-visible speed.
-- **Memory:** Rust 50 MiB in total. Python 110 MiB per worker process (one
-  worker per CPU: 256 MiB for two).
-- **Where Python is not worse:** nowhere in this run. The ONNX call itself is
-  the same C++ library in both; the gap is everything around it (JSON,
-  validation, features, the web server).
+In short: on one CPU Rust served 3.8× the requests per second; at
+1,600 requests/s the Python service fell behind (1,474/s served, p95 1.4 s)
+while Rust used 0.44 of a CPU. Charts: `bench/results/cloud-vm-*.svg`.
 
 ## What is compared
 

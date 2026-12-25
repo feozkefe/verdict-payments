@@ -15,12 +15,15 @@ the first request after a pause can take a few seconds.)
 ## Rust vs Python, measured
 
 The same ONNX model and the same work per request behind the Rust service
-and behind a FastAPI twin (`bench/`), on one pinned CPU of a cloud VM
-(Intel Xeon 2.30 GHz): Rust served 5,298 decisions/s, FastAPI 1,407/s.
-At 400 requests/s p95 was 0.62 ms vs 1.97 ms. Method, every number and
-the caveats: [`docs/benchmark.md`](docs/benchmark.md).
+and behind a FastAPI twin (`bench/`), each pinned to one CPU core of a
+laptop (Intel Core Ultra 5 225H, 32 GB, WSL2): Rust served 9,857
+decisions/s, FastAPI 2,378/s. Rust p95 was 0.53 ms at 400 requests/s and
+0.71 ms at 1,600 requests/s (FastAPI: 0.98 ms and 5.43 ms). Method, every
+number and the caveats: [`docs/benchmark.md`](docs/benchmark.md).
 
-![Maximum throughput](bench/results/cloud-vm-throughput.svg)
+![Maximum throughput](bench/results/laptop-ultra5-225h-throughput.svg)
+
+![p95 latency at fixed rates](bench/results/laptop-ultra5-225h-latency.svg)
 
 ## Run locally
 

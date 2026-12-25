@@ -99,7 +99,7 @@ def _service(results: dict, name: str, cpus: int) -> dict:
 def main(path: Path) -> None:
     results = json.loads(path.read_text())
     m = results["machine"]
-    hw = f"{m['cpu']}, {m['logical_cpus']} logical CPUs, {m['memory_gib']} GiB"
+    hw = m.get("label") or f"{m['cpu']}, {m['logical_cpus']} logical CPUs, {m['memory_gib']} GiB"
     cpu_sets = sorted({s["cpus"] for s in results["services"]})
 
     groups = []
@@ -108,7 +108,7 @@ def main(path: Path) -> None:
         for key, _, _ in SERIES:
             run = next(r for r in _service(results, key, n)["runs"] if r["target_rps"] is None)
             limited = run.get("server_cpus_busy", n) < 0.9 * n
-            bars.append((key, run["requests_per_second"], "(load-generator bound)" if limited else ""))
+            bars.append((key, run["requests_per_second"], "(server CPUs not saturated)" if limited else ""))
         groups.append((f"{n} CPU" + ("s" if n > 1 else ""), bars))
     (path.parent / f"{path.stem}-throughput.svg").write_text(chart(
         "Maximum throughput, same model and same work per request",
