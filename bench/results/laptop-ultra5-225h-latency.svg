@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='300' viewBox='0 0 760 300' role='img' aria-label='p95 latency at a fixed request rate, 1 CPU' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='16' y='26' font-size='16' font-weight='600' fill='#191919'>p95 latency at a fixed request rate, 1 CPU</text>
+<text x='16' y='46' font-size='12' fill='#666666'>Milliseconds, measured by the client with latency correction. Lower is better.</text>
+<text x='638.4' y='26' font-size='12' fill='#191919'>Python (FastAPI)</text>
+<rect x='622.4' y='16' width='11' height='11' rx='2' fill='#f47230'/>
+<text x='535.8' y='26' font-size='12' fill='#191919'>Rust (axum)</text>
+<rect x='519.8' y='16' width='11' height='11' rx='2' fill='#257de0'/>
+<line x1='150.0' y1='58' x2='150.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='150.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>0</text>
+<line x1='216.66666666666669' y1='58' x2='216.66666666666669' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='216.66666666666669' y='242' font-size='11' fill='#666666' text-anchor='middle'>1.00</text>
+<line x1='283.33333333333337' y1='58' x2='283.33333333333337' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='283.33333333333337' y='242' font-size='11' fill='#666666' text-anchor='middle'>2.00</text>
+<line x1='350.0' y1='58' x2='350.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='350.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>3.00</text>
+<line x1='416.6666666666667' y1='58' x2='416.6666666666667' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='416.6666666666667' y='242' font-size='11' fill='#666666' text-anchor='middle'>4.00</text>
+<line x1='483.33333333333337' y1='58' x2='483.33333333333337' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='483.33333333333337' y='242' font-size='11' fill='#666666' text-anchor='middle'>5.00</text>
+<line x1='550.0' y1='58' x2='550.0' y2='226' stroke='#e6e6e6' stroke-width='1'/>
+<text x='550.0' y='242' font-size='11' fill='#666666' text-anchor='middle'>6.00</text>
+<text x='350.0' y='262' font-size='11' fill='#666666' text-anchor='middle'>p95 latency (ms)</text>
+<text x='138' y='87.0' font-size='12' fill='#191919' text-anchor='end'>100 req/s</text>
+<path d='M150,64 H220.26666666666668 Q224.26666666666668,64 224.26666666666668,68.0 V78.0 Q224.26666666666668,82 220.26666666666668,82 H150 Z' fill='#257de0'/>
+<text x='230.26666666666668' y='77' font-size='12' fill='#191919'>1.11 ms</text>
+<path d='M150,84 H269.93333333333334 Q273.93333333333334,84 273.93333333333334,88.0 V98.0 Q273.93333333333334,102 269.93333333333334,102 H150 Z' fill='#f47230'/>
+<text x='279.93333333333334' y='97' font-size='12' fill='#191919'>1.86 ms</text>
+<text x='138' y='147.0' font-size='12' fill='#191919' text-anchor='end'>400 req/s</text>
+<path d='M150,124 H181.53333333333333 Q185.53333333333333,124 185.53333333333333,128.0 V138.0 Q185.53333333333333,142 181.53333333333333,142 H150 Z' fill='#257de0'/>
+<text x='191.53333333333333' y='137' font-size='12' fill='#191919'>0.53 ms</text>
+<path d='M150,144 H211.26666666666665 Q215.26666666666665,144 215.26666666666665,148.0 V158.0 Q215.26666666666665,162 211.26666666666665,162 H150 Z' fill='#f47230'/>
+<text x='221.26666666666665' y='157' font-size='12' fill='#191919'>0.98 ms</text>
+<text x='138' y='207.0' font-size='12' fill='#191919' text-anchor='end'>1,600 req/s</text>
+<path d='M150,184 H193.13333333333333 Q197.13333333333333,184 197.13333333333333,188.0 V198.0 Q197.13333333333333,202 193.13333333333333,202 H150 Z' fill='#257de0'/>
+<text x='203.13333333333333' y='197' font-size='12' fill='#191919'>0.71 ms</text>
+<path d='M150,204 H507.9333333333334 Q511.9333333333334,204 511.9333333333334,208.0 V218.0 Q511.9333333333334,222 507.9333333333334,222 H150 Z' fill='#f47230'/>
+<text x='517.9333333333334' y='217' font-size='12' fill='#191919'>5.43 ms</text>
+<line x1='150' y1='58' x2='150' y2='226' stroke='#666666' stroke-width='1'/>
+<text x='16' y='288' font-size='11' fill='#666666'>Intel Core Ultra 5 225H laptop, 32 GB RAM, Windows 11, run in WSL2 (15.2 GiB visible)</text>
+</svg>

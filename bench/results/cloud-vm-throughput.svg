@@ -24,7 +24,7 @@
 <text x='226.35000000000002' y='97' font-size='12' fill='#191919'>1,407/s</text>
 <text x='138' y='147.0' font-size='12' fill='#191919' text-anchor='end'>2 CPUs</text>
 <path d='M150,124 H454.995 Q458.995,124 458.995,128.0 V138.0 Q458.995,142 454.995,142 H150 Z' fill='#257de0'/>
-<text x='464.995' y='137' font-size='12' fill='#191919'>6,180/s  (load-generator bound)</text>
+<text x='464.995' y='137' font-size='12' fill='#191919'>6,180/s  (server CPUs not saturated)</text>
 <path d='M150,144 H282.985 Q286.985,144 286.985,148.0 V158.0 Q286.985,162 282.985,162 H150 Z' fill='#f47230'/>
 <text x='292.985' y='157' font-size='12' fill='#191919'>2,740/s</text>
 <line x1='150' y1='58' x2='150' y2='166' stroke='#666666' stroke-width='1'/>

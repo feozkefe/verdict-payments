@@ -8,12 +8,16 @@
 # (cargo install oha --version 1.17.0 --locked), and a Python with
 # bench/fastapi/requirements.txt installed. Writes bench/results/local.json.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
 
-PYTHON=${PYTHON:-python3}
-OHA=${OHA:-oha}
+# A relative path in PYTHON, OHA or OUT means relative to where the script
+# was started; the Python server is launched from bench/fastapi, so make
+# such paths absolute before changing directory.
+absolute() { if [[ $1 == */* && $1 != /* ]]; then echo "$PWD/$1"; else echo "$1"; fi; }
+PYTHON=$(absolute "${PYTHON:-python3}")
+OHA=$(absolute "${OHA:-oha}")
 CPU_SETS=${CPU_SETS:-"0 0-1"}  # server CPUs per round; oha runs on the rest
-OUT=${OUT:-bench/results/local.json}
+OUT=$(absolute "${OUT:-bench/results/local.json}")
+cd "$(dirname "$0")/../.."
 PORT_RUST=18080
 PORT_PY=18081
 NCPU=$(nproc)
