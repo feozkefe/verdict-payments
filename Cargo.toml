@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/api"]
+members = ["crates/core", "crates/api", "crates/text"]
 # Own workspace: it loads ONNX Runtime dynamically (`load-dynamic`), and Cargo
 # would unify that feature into the API's statically linked `ort`.
 exclude = ["bench/runtime-probe"]
